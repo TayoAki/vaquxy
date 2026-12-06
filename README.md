@@ -29,6 +29,7 @@ Preview the theme before publishing it.
 |---|---|
 | Theme settings → Promotion | **Offer end date.** Every countdown (hero, deal promo, product offer card) counts down to this one date and hides itself when the date is empty or has passed. It ships empty, so no countdown shows until you set it. |
 | Theme settings → Brand | Logo (`IMG_3879.png` from your store files is pre-selected), favicon, footer logo. |
+| Theme settings → Colors | **Product image background** is white to match your current product photos. If you shoot on grey or transparent backgrounds later, change it here. |
 | Home page → Hero / Image banner | The hero and "Complete The Fit" banner point at two images already in your store files. Swap them for new shots any time; set the focal point on the image so the crop is right on wide screens. |
 | Home page → Brand story | The first paragraph is placeholder copy — replace it with your own story. Add a portrait photo (the logo is shown until you do). |
 | Header | Offer banner text, scrolling announcements, menu (`main-menu`). |
