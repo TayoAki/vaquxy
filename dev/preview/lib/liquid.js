@@ -118,7 +118,7 @@ function decimalParts(n) {
   const s = String(n);
   if (!/^-?\d+(\.\d+)?$/.test(s)) return null;
   const [int, frac = ''] = s.split('.');
-  return [BigInt(int + frac) * (int.startsWith('-') && BigInt(int + frac) > 0n ? -1n : 1n), frac.length];
+  return [BigInt(int + frac), frac.length];
 }
 function fromDecimal(m, scale) {
   const neg = m < 0n;
@@ -1126,12 +1126,18 @@ class PaginateTag extends Tag {
 /** `render` that turns a missing snippet into an HTML comment instead of failing the section. */
 class ShopifyRenderTag extends RenderTag {
   *render(ctx, emitter) {
+    const rt = ctx.globals.__rt;
+    const previous = rt.currentFile;
+    if (typeof this.file === 'string') rt.currentFile = `snippets/${this.file}.liquid`;
     try {
       yield* super.render(ctx, emitter);
     } catch (e) {
       const missing = findMissingPartial(e);
       if (!missing) throw e;
-      emitter.write(ctx.globals.__rt.app.missingFile(missing.file, ctx.globals.__rt, this.token));
+      rt.currentFile = previous;
+      emitter.write(rt.app.missingFile(missing.file, rt));
+    } finally {
+      rt.currentFile = previous;
     }
   }
 }
@@ -1142,7 +1148,7 @@ class ShopifyIncludeTag extends IncludeTag {
     } catch (e) {
       const missing = findMissingPartial(e);
       if (!missing) throw e;
-      emitter.write(ctx.globals.__rt.app.missingFile(missing.file, ctx.globals.__rt, this.token));
+      emitter.write(ctx.globals.__rt.app.missingFile(missing.file, ctx.globals.__rt));
     }
   }
 }
@@ -1253,7 +1259,7 @@ function createEngine(app) {
   engine.filters = new Proxy(engine.filters, {
     get(target, name) {
       if (typeof name === 'string' && !(name in target)) {
-        app.warnOnce(`filter:${name}`, `unknown filter "${name}" in ${app.parsingFile || 'a template'} (ignored)`);
+        app.warnOnce(`filter:${name}`, `unknown filter "${name}" in ${app.parsingFile || app.renderingFile || 'a template'} (ignored, the value passes through unchanged)`);
       }
       return target[name];
     },

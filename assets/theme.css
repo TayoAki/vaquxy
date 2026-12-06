@@ -1251,6 +1251,28 @@ a.vq-promo__box:hover { border-color: var(--vq-red); }
   .vq-blog-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Secondary templates (password, page, article, account, gift card) — append to section 12 */
+.vq-page--flush { padding-bottom: 0; }
+.vq-article__block { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--vq-brd); }
+.vq-toggle > summary { width: fit-content; list-style: none; cursor: pointer; }
+.vq-toggle > summary::-webkit-details-marker { display: none; }
+.vq-toggle[open] { flex: 1 1 100%; min-width: 0; }
+.vq-toggle[open] > summary { margin-bottom: 16px; }
+.vq-password .vq-toggle > summary { margin-left: auto; margin-right: auto; }
+.vq-password__wordmark, .vq-gift__wordmark { font-family: var(--vq-font-h); font-size: 32px; letter-spacing: 8px; line-height: 1; text-transform: uppercase; }
+.vq-password__wordmark { margin: 0 0 24px; }
+.vq-gift__logo { margin-bottom: 24px; }
+.vq-gift__logo img { margin: 0 auto; }
+.vq-gift__note { margin-top: 16px; font-size: 12px; color: rgba(255, 255, 255, .7); }
+.vq-gift__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
+@media print {
+  .vq-gift__actions { display: none; }
+  .vq-gift__card { background: none; border: 1px solid var(--vq-blk); color: var(--vq-blk); }
+  .vq-gift__code { border-color: var(--vq-blk); }
+  .vq-gift__note { color: var(--vq-dk); }
+}
+@media (max-width: 600px) { .vq-cols-2 > .vq-field:not(:last-child) { margin-bottom: 0; } }
+
 /* 13. Utilities --------------------------------------------------------------- */
 .vq-toast { position: fixed; left: 50%; bottom: 24px; z-index: 100002; max-width: calc(100vw - 32px); padding: 12px 18px; background: var(--vq-blk); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .5px; box-shadow: 0 8px 32px rgba(0, 0, 0, .25); opacity: 0; transform: translate(-50%, 12px); pointer-events: none; transition: opacity .2s, transform .2s; }
 .vq-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }

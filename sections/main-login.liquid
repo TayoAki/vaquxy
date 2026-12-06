@@ -36,7 +36,9 @@
             {% endif %}
           >
         </div>
-        <button type="submit" class="vq-btn vq-btn--outline vq-btn--full">{{ 'customer.recover.submit' | t }}</button>
+        <div>
+          <button type="submit" class="vq-btn vq-btn--outline vq-btn--full">{{ 'customer.recover.submit' | t }}</button>
+        </div>
       </div>
     </details>
   {%- endform -%}
@@ -97,7 +99,9 @@
 
   <div class="vq-box vq-stack">
     <h2 class="vq-h3">{{ 'customer.login.new_customer' | t }}</h2>
-    <a class="vq-btn vq-btn--outline vq-btn--full" href="{{ routes.account_register_url }}">{{ 'customer.login.create_account' | t }}</a>
+    <div>
+      <a class="vq-btn vq-btn--outline vq-btn--full" href="{{ routes.account_register_url }}">{{ 'customer.login.create_account' | t }}</a>
+    </div>
   </div>
 
   {%- if shop.checkout.guest_login -%}

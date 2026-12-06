@@ -94,10 +94,7 @@
 
   <details class="vq-toggle"{% if new_has_errors %} open{% endif %}>
     <summary class="vq-btn">{{ 'customer.addresses.add_new' | t }}</summary>
-    <div class="vq-box">
-      <h2 class="vq-h3">{{ 'customer.addresses.add_new' | t }}</h2>
-      {{ new_form }}
-    </div>
+    <div class="vq-box">{{ new_form }}</div>
   </details>
 
   {%- paginate customer.addresses by 5 -%}
