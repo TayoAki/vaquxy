@@ -309,7 +309,7 @@ a.vq-banner:hover .vq-banner__offer { text-decoration: underline; text-underline
 .vq-locale__option[aria-current="true"] { color: var(--vq-red); }
 .vq-locale--up .vq-locale__menu { top: auto; bottom: calc(100% + 8px); left: 0; right: auto; }
 
-@media (max-width: 1015px) { .vq-nav__right .vq-locale { display: none; } }
+@media (max-width: 1015px) { .vq-nav__right .vq-locale__form { display: none; } }
 
 @media (max-width: 900px) {
   .vq-nav { padding: 0 16px; }
@@ -363,7 +363,7 @@ a.vq-banner:hover .vq-banner__offer { text-decoration: underline; text-underline
 .vq-mobile-menu__sub a { display: block; padding: 6px 0; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--vq-dk); }
 .vq-mobile-menu__footer { flex-shrink: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 24px; }
 .vq-mobile-menu__footer a { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--vq-gray); }
-.vq-mobile-menu__footer .vq-locale { flex-basis: 100%; }
+.vq-mobile-menu__footer .vq-locale__form { flex-basis: 100%; }
 
 /* 4. Search panel, drawers ------------------------------------------------ */
 .vq-search { position: fixed; inset: 0; z-index: 1000; display: none; }

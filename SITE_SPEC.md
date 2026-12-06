@@ -343,20 +343,27 @@ sections/    header-group.json, footer-group.json, header, footer, mobile-offer-
              main-cart, cart-drawer, main-search, predictive-search, main-page, contact-form, main-blog,
              main-article, main-404, main-password, main-login, main-register, main-account, main-order,
              main-addresses, main-activate-account, main-reset-password
-snippets/    css-variables, meta-tags, icon, price, product-card, countdown, breadcrumbs, facets, pagination,
-             country-selector, quick-shop, wishlist-drawer, search-panel, mobile-menu
+snippets/    css-variables, meta-tags, icon, responsive-image, product-card, collection-card, cart-line,
+             countdown, breadcrumbs, facets, pagination, country-selector, quick-shop, wishlist-drawer,
+             search-panel, mobile-menu
 templates/   index, product, collection, list-collections, cart, search, page, page.contact, blog, article,
              404, password (JSON); gift_card.liquid; customers/*.json
-assets/      theme.css, theme.js, 4 woff2 fonts
+assets/      theme.css, theme.js, customer.js, 4 woff2 fonts
 ```
 
-**Liquid subset** (keeps the theme portable and lets `dev/preview` render it locally):
-tags `assign capture if unless case for liquid echo render section sections schema form paginate comment raw`;
-filters `asset_url image_url money money_without_trailing_zeros t json escape strip strip_html strip_newlines
-truncate truncatewords handleize default append prepend replace remove split join first last size plus minus times
-divided_by modulo round floor ceil abs at_least at_most upcase downcase capitalize date url_encode sort map where
-uniq newline_to_br placeholder_svg_tag payment_type_svg_tag payment_button payment_terms structured_data
-default_errors highlight link_to_remove_tag within`. Images are written as explicit `<img>` tags (no `image_tag`).
+**Liquid** (kept to a small, portable subset so `dev/preview` can render it locally):
+tags `assign capture if unless case for break liquid echo render section sections schema form paginate comment
+layout`; filters `asset_url image_url money money_without_trailing_zeros t json escape strip strip_html
+truncatewords handleize default append replace remove remove_last split join slice size plus minus times
+divided_by round ceil at_least at_most downcase capitalize date url_encode newline_to_br placeholder_svg_tag
+payment_type_svg_tag payment_button payment_terms structured_data default_errors` plus the media tags
+(`video_tag`, `external_video_tag`, `model_viewer_tag`) and customer/gift-card helpers used only on those
+templates. Images are written as explicit `<img>` tags with `width`/`height` (no `image_tag`).
+
+**JS hooks** are `data-*` attributes (never classes): `data-cart-open`, `data-cart-drawer`, `data-line`,
+`data-qty-*`, `data-search-*`, `data-menu-*`, `data-card*`, `data-quick-*`, `data-wishlist-*`, `data-product`,
+`data-variant-picker`, `data-gallery-*`, `data-collection`, `data-facets`, `data-sheet*`, `data-load-more`,
+`data-countdown`, `data-modal*`.
 
 **Verification**: `@shopify/theme-check-node` must report no errors; `dev/preview` renders every template with
 Vaquxy's public catalogue and Playwright screenshots are compared against the reference at 1440px and 390px.

@@ -1,0 +1,14 @@
+{
+  "name": "vaquxy-theme-preview",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local approximation of the Shopify storefront renderer for previewing the Vaquxy theme without a store.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "node server.js",
+    "screenshot": "node screenshot.js"
+  },
+  "dependencies": {
+    "liquidjs": "^10.21.1"
+  }
+}

@@ -95,11 +95,11 @@
       {%- if section.settings.show_country_selector -%}
         {%- render 'country-selector', id: 'HeaderLocale' -%}
       {%- endif -%}
-      <button type="button" class="vq-nav__icon" data-search-open aria-haspopup="dialog" aria-controls="SearchPanel" aria-label="{{ 'search.title' | t }}">
+      <a class="vq-nav__icon" href="{{ routes.search_url }}" data-search-open aria-label="{{ 'search.title' | t }}">
         {%- render 'icon', name: 'search' -%}
-      </button>
+      </a>
       {%- if settings.enable_wishlist -%}
-        <button type="button" class="vq-nav__icon" data-wishlist-open aria-haspopup="dialog" aria-controls="WishlistDrawer">
+        <button type="button" class="vq-nav__icon vq-js-only" data-wishlist-open aria-haspopup="dialog" aria-controls="WishlistDrawer">
           {%- render 'icon', name: 'heart' -%}
           <span class="visually-hidden">{{ 'wishlist.title' | t }}</span>
           <span class="vq-nav__count" data-wishlist-count hidden>0</span>
