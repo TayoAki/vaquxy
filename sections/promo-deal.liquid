@@ -1,6 +1,6 @@
 {%- liquid
   assign deal_collection = section.settings.collection
-  assign deal_count = section.settings.product_count
+  assign deal_count = section.settings.product_count | plus: 0
   assign deal_sum = 0
   if deal_collection != blank
     for product in deal_collection.products limit: deal_count
@@ -102,13 +102,14 @@
       "info": "The first products in this collection are shown as examples, with their real prices."
     },
     {
-      "type": "range",
+      "type": "select",
       "id": "product_count",
-      "min": 2,
-      "max": 3,
-      "step": 1,
       "label": "Products to show",
-      "default": 2
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" }
+      ],
+      "default": "2"
     },
     {
       "type": "number",

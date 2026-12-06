@@ -28,7 +28,7 @@
       <div class="vq-line__discount">{{ discount.discount_application.title | escape }} (&minus;{{ discount.amount | money }})</div>
     {%- endfor -%}
     <div class="vq-qty">
-      <button type="button" class="vq-qty__btn" data-qty-minus aria-label="{{ 'cart.decrease' | t: title: item.product.title | escape }}">&minus;</button>
+      <button type="button" class="vq-qty__btn" data-qty-minus aria-label="{{ 'cart.decrease' | t: title: item.product.title | escape_once }}">&minus;</button>
       <input
         class="vq-qty__input"
         type="number"
@@ -37,10 +37,10 @@
         min="0"
         step="1"
         inputmode="numeric"
-        aria-label="{{ 'cart.quantity_for' | t: title: item.product.title | escape }}"
+        aria-label="{{ 'cart.quantity_for' | t: title: item.product.title | escape_once }}"
         data-qty-input
       >
-      <button type="button" class="vq-qty__btn" data-qty-plus aria-label="{{ 'cart.increase' | t: title: item.product.title | escape }}">+</button>
+      <button type="button" class="vq-qty__btn" data-qty-plus aria-label="{{ 'cart.increase' | t: title: item.product.title | escape_once }}">+</button>
     </div>
   </div>
   <div class="vq-line__side">
@@ -50,6 +50,6 @@
       {%- endif -%}
       {{ item.final_line_price | money }}
     </div>
-    <a class="vq-line__remove" href="{{ item.url_to_remove }}" data-line-remove aria-label="{{ 'cart.remove_item' | t: title: item.product.title | escape }}">&times;</a>
+    <a class="vq-line__remove" href="{{ item.url_to_remove }}" data-line-remove aria-label="{{ 'cart.remove_item' | t: title: item.product.title | escape_once }}">&times;</a>
   </div>
 </div>

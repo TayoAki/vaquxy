@@ -210,7 +210,7 @@
         "text": "Any 2 tees. Free shipping included.",
         "button_label": "Shop the deal",
         "collection": "2-for-100",
-        "product_count": 2,
+        "product_count": "2",
         "deal_price": 100,
         "show_countdown": true,
         "countdown_label": "Ends in"

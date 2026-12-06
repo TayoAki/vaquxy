@@ -97,7 +97,7 @@
             <div
               class="vq-pprice"
               data-price
-              data-save-template="{{ 'products.product.you_save' | t: amount: '[amount]' | escape }}"
+              data-save-template="{{ 'products.product.you_save' | t: amount: '[amount]' | escape_once }}"
               {{ block.shopify_attributes }}
             >
               {%- if block.settings.sale_label != blank -%}
@@ -249,7 +249,7 @@
                     </span>
                   </button>
                   {%- if settings.enable_wishlist -%}
-                    <button type="button" class="vq-pdp__wish" data-wishlist-toggle data-handle="{{ product.handle }}" aria-pressed="false" aria-label="{{ 'wishlist.toggle' | t: title: product.title | escape }}">
+                    <button type="button" class="vq-pdp__wish" data-wishlist-toggle data-handle="{{ product.handle }}" aria-pressed="false" aria-label="{{ 'wishlist.toggle' | t: title: product.title | escape_once }}">
                       {%- render 'icon', name: 'heart' -%}
                     </button>
                   {%- endif -%}

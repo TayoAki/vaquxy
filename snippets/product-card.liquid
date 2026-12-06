@@ -91,7 +91,7 @@
         data-wishlist-toggle
         data-handle="{{ product.handle }}"
         aria-pressed="false"
-        aria-label="{{ 'wishlist.toggle' | t: title: product.title | escape }}"
+        aria-label="{{ 'wishlist.toggle' | t: title: product.title | escape_once }}"
       >
         {%- render 'icon', name: 'heart' -%}
       </button>

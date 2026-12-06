@@ -26,7 +26,7 @@
     {%- endif -%}
 
     <title>{{ 'gift_cards.issued.title' | t: value: gift_initial, shop: shop.name | strip_html }}</title>
-    <meta name="description" content="{{ 'gift_cards.issued.subtext' | t | escape }}">
+    <meta name="description" content="{{ 'gift_cards.issued.subtext' | t | escape_once }}">
 
     {%- render 'css-variables' -%}
     <link rel="stylesheet" href="{{ 'theme.css' | asset_url }}">
@@ -88,7 +88,7 @@
           class="vq-gift__qr"
           data-gift-qr
           data-identifier="{{ gift_card.qr_identifier }}"
-          data-alt="{{ 'gift_cards.issued.qr_image_alt' | t | escape }}"
+          data-alt="{{ 'gift_cards.issued.qr_image_alt' | t | escape_once }}"
         ></div>
       {%- endif -%}
 
@@ -99,7 +99,7 @@
           <a href="{{ gift_card.pass_url }}">
             <img
               src="{{ 'gift-card/add-to-apple-wallet.svg' | shopify_asset_url }}"
-              alt="{{ 'gift_cards.issued.add_to_apple_wallet' | t | escape }}"
+              alt="{{ 'gift_cards.issued.add_to_apple_wallet' | t | escape_once }}"
               width="120"
               height="40"
               loading="lazy"
