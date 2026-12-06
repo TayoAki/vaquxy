@@ -1,0 +1,216 @@
+{%- liquid
+  assign menu = section.settings.menu
+  assign account_url = routes.account_login_url
+  if customer
+    assign account_url = routes.account_url
+  endif
+-%}
+<header class="vq-header" data-header>
+  {%- if section.settings.show_banner and section.settings.banner_offer != blank -%}
+    {%- capture banner_inner -%}
+      {%- if section.settings.banner_pill != blank -%}
+        <span class="vq-banner__pill">{{ section.settings.banner_pill | escape }}</span>
+      {%- endif -%}
+      <span class="vq-banner__offer">{{ section.settings.banner_offer | escape }}</span>
+      {%- if section.settings.banner_note != blank -%}
+        <span class="vq-banner__sep" aria-hidden="true">&middot;</span>
+        <span class="vq-banner__note">{{ section.settings.banner_note | escape }}</span>
+      {%- endif -%}
+    {%- endcapture -%}
+    {%- if section.settings.banner_link != blank -%}
+      <a class="vq-banner" href="{{ section.settings.banner_link }}">{{ banner_inner }}</a>
+    {%- else -%}
+      <div class="vq-banner">{{ banner_inner }}</div>
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- if section.settings.show_marquee and section.blocks.size > 0 -%}
+    <div class="vq-marquee">
+      <div class="vq-marquee__track">
+        {%- for i in (1..4) -%}
+          {%- for block in section.blocks -%}
+            {%- if block.settings.text != blank -%}
+              {%- if i == 1 -%}
+                <span class="vq-marquee__item" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</span>
+              {%- else -%}
+                <span class="vq-marquee__item" aria-hidden="true">{{ block.settings.text | escape }}</span>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="vq-nav">
+    <div class="vq-nav__left">
+      <button type="button" class="vq-nav__hamburger" data-menu-open aria-expanded="false" aria-controls="MobileMenu" aria-label="{{ 'sections.header.menu' | t }}">
+        <span></span><span></span><span></span>
+      </button>
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="vq-nav__icon" href="{{ account_url }}" aria-label="{{ 'sections.header.account' | t }}">
+          {%- render 'icon', name: 'user' -%}
+        </a>
+      {%- endif -%}
+    </div>
+
+    <a class="vq-nav__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+      {%- if settings.logo != blank -%}
+        {%- assign logo_h = 400 | divided_by: settings.logo.aspect_ratio | round -%}
+        <img
+          class="vq-nav__logo-img"
+          src="{{ settings.logo | image_url: width: 400 }}"
+          alt="{{ settings.logo.alt | default: shop.name | escape }}"
+          width="400"
+          height="{{ logo_h }}"
+          loading="eager"
+          decoding="async"
+        >
+      {%- else -%}
+        <span class="vq-nav__logo-text">{{ settings.wordmark | default: shop.name | escape }}</span>
+      {%- endif -%}
+    </a>
+
+    <nav aria-label="{{ 'sections.header.navigation' | t }}">
+      <ul class="vq-nav__links">
+        {%- for link in menu.links -%}
+          <li>
+            <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}{% if link.links != blank %} aria-haspopup="true"{% endif %}>{{ link.title | escape }}</a>
+            {%- if link.links != blank -%}
+              <ul class="vq-nav__sub">
+                {%- for child in link.links -%}
+                  <li><a href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a></li>
+                  {%- for grandchild in child.links -%}
+                    <li class="vq-nav__sub-child"><a href="{{ grandchild.url }}"{% if grandchild.current %} aria-current="page"{% endif %}>{{ grandchild.title | escape }}</a></li>
+                  {%- endfor -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="vq-nav__right">
+      {%- if section.settings.show_country_selector -%}
+        {%- render 'country-selector', id: 'HeaderLocale' -%}
+      {%- endif -%}
+      <button type="button" class="vq-nav__icon" data-search-open aria-haspopup="dialog" aria-controls="SearchPanel" aria-label="{{ 'search.title' | t }}">
+        {%- render 'icon', name: 'search' -%}
+      </button>
+      {%- if settings.enable_wishlist -%}
+        <button type="button" class="vq-nav__icon" data-wishlist-open aria-haspopup="dialog" aria-controls="WishlistDrawer">
+          {%- render 'icon', name: 'heart' -%}
+          <span class="visually-hidden">{{ 'wishlist.title' | t }}</span>
+          <span class="vq-nav__count" data-wishlist-count hidden>0</span>
+        </button>
+      {%- endif -%}
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="vq-nav__icon vq-nav__icon--account" href="{{ account_url }}" aria-label="{{ 'sections.header.account' | t }}">
+          {%- render 'icon', name: 'user' -%}
+        </a>
+      {%- endif -%}
+      <a class="vq-nav__icon vq-nav__icon--cart" href="{{ routes.cart_url }}" data-cart-open aria-controls="CartDrawer">
+        {%- render 'icon', name: 'bag' -%}
+        <span class="visually-hidden">{{ 'sections.header.cart' | t }}</span>
+        <span class="vq-nav__count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+
+  {%- render 'mobile-menu', menu: menu, secondary_menu: section.settings.secondary_menu, account_url: account_url, show_locale: section.settings.show_country_selector -%}
+  {%- render 'search-panel' -%}
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "vq-header-section",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Offer banner"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_banner",
+      "label": "Show offer banner",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "banner_pill",
+      "label": "Pill text",
+      "default": "2 for $100"
+    },
+    {
+      "type": "text",
+      "id": "banner_offer",
+      "label": "Offer text",
+      "default": "Any 2 tees + Free shipping"
+    },
+    {
+      "type": "text",
+      "id": "banner_note",
+      "label": "Note",
+      "info": "Hidden on small screens.",
+      "default": "Offer expires soon"
+    },
+    {
+      "type": "url",
+      "id": "banner_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Scrolling announcements"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_marquee",
+      "label": "Show scrolling announcements",
+      "info": "Add or reorder announcements as blocks.",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Navigation"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "link_list",
+      "id": "secondary_menu",
+      "label": "Secondary menu (mobile drawer)",
+      "info": "Small links shown at the bottom of the mobile menu.",
+      "default": "footer"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_country_selector",
+      "label": "Show country/currency selector",
+      "info": "Only appears when more than one market is enabled.",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "Announcement",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Free shipping included"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

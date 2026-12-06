@@ -1,0 +1,105 @@
+<section class="vq-steps{% if section.settings.background == 'white' %} vq-steps--white{% endif %}">
+  <div class="vq-steps__top vq-fi">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="vq-steps__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2 class="vq-steps__heading">{{ section.settings.heading | escape | newline_to_br }}</h2>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <p class="vq-steps__body">{{ section.settings.text | escape }}</p>
+    {%- endif -%}
+  </div>
+  {%- if section.blocks.size > 0 -%}
+    <ol class="vq-steps__grid" style="--vq-step-cols: {{ section.blocks.size | at_most: 4 }};">
+      {%- for block in section.blocks -%}
+        <li class="vq-steps__card vq-fi" {{ block.shopify_attributes }}>
+          <div class="vq-steps__num" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</div>
+          {%- if block.settings.title != blank -%}
+            <h3 class="vq-steps__card-title">{{ block.settings.title | escape }}</h3>
+          {%- endif -%}
+          {%- if block.settings.text != blank -%}
+            <p class="vq-steps__card-desc">{{ block.settings.text | escape }}</p>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ol>
+  {%- endif -%}
+  {%- if section.settings.note != blank -%}
+    <p class="vq-steps__note">{{ section.settings.note | escape }}</p>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Steps",
+  "tag": "div",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "How it works"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Line breaks are kept.",
+      "default": "Two Tees.\nOne Price."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Pick any two tees from the 2 for $100 collection. Free shipping is included."
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Footnote"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "alt", "label": "Alternate" },
+        { "value": "white", "label": "Main" }
+      ],
+      "default": "alt"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Pick Your Two"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Describe this step in a sentence."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Steps",
+      "blocks": [
+        { "type": "step" },
+        { "type": "step" },
+        { "type": "step" }
+      ]
+    }
+  ]
+}
+{% endschema %}

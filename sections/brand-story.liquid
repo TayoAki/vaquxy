@@ -1,0 +1,117 @@
+{%- assign story_image = section.settings.image -%}
+<section class="vq-about{% if section.settings.flip %} vq-about--flip{% endif %}">
+  <div class="vq-about__inner">
+    <div class="vq-about__left vq-fi">
+      {%- if section.settings.heading != blank or section.settings.heading_accent != blank -%}
+        <h2 class="vq-about__heading">
+          {{- section.settings.heading | escape }} <span>{{ section.settings.heading_accent | escape }}</span>
+        </h2>
+      {%- endif -%}
+      {%- if section.settings.tagline != blank -%}
+        <p class="vq-about__since">{{ section.settings.tagline | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="vq-about__body">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <ul class="vq-about__stats">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}>
+              <div class="vq-about__stat-num">{{ block.settings.value | escape }}</div>
+              <div class="vq-about__stat-label">{{ block.settings.label | escape }}</div>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+    <div class="vq-about__visual vq-fi">
+      <div class="vq-about__img{% if story_image == blank and settings.logo != blank %} vq-about__img--logo{% endif %}">
+        {%- if story_image != blank -%}
+          {%- render 'responsive-image', image: story_image, sizes: '(min-width: 900px) 470px, 92vw', max_width: 1200, focal: true -%}
+        {%- elsif settings.logo != blank -%}
+          {%- render 'responsive-image', image: settings.logo, sizes: '(min-width: 900px) 340px, 70vw', max_width: 900, alt: shop.name -%}
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'vq-placeholder' }}
+        {%- endif -%}
+      </div>
+      <div class="vq-about__accent"></div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand story",
+  "tag": "div",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "We Are"
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Heading accent word",
+      "info": "Shown in the accent colour after the heading.",
+      "default": "VAQUXY"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "Streetwear · Born From Pressure"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Tell your brand's story here: what you make, who it's for and what makes it different.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Portrait images (3:4) work best. Without an image the store logo is shown."
+    },
+    {
+      "type": "checkbox",
+      "id": "flip",
+      "label": "Show image on the left",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "40+"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Styles"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand story",
+      "blocks": [
+        { "type": "stat" },
+        { "type": "stat" },
+        { "type": "stat" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,28 @@
+<div class="vq-page-header">
+  <div>
+    <h1 class="vq-page-header__title">{{ section.settings.title | default: page_title | escape }}</h1>
+  </div>
+</div>
+{%- paginate collections by 24 -%}
+  <div class="vq-collections">
+    {%- for collection in collections -%}
+      {%- render 'collection-card', collection: collection -%}
+    {%- endfor -%}
+  </div>
+  {%- render 'pagination', paginate: paginate -%}
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Collections list page",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Collections"
+    }
+  ]
+}
+{% endschema %}

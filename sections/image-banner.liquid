@@ -1,0 +1,125 @@
+{%- liquid
+  assign banner_image = section.settings.image
+  assign overlay = section.settings.overlay | divided_by: 100.0
+  assign is_light = false
+  if section.settings.style == 'light'
+    assign is_light = true
+  endif
+-%}
+<section class="vq-fbanner{% if is_light %} vq-fbanner--light{% else %} vq-dark{% endif %}" style="--vq-fbanner-h: {{ section.settings.height }}px;">
+  {%- if banner_image != blank -%}
+    <div class="vq-fbanner__photo">
+      {%- render 'responsive-image', image: banner_image, sizes: '100vw', max_width: 2400, decorative: true, focal: true -%}
+    </div>
+    <div class="vq-fbanner__overlay" style="background: rgba({% if is_light %}247, 247, 247{% else %}10, 10, 10{% endif %}, {{ overlay }});"></div>
+  {%- endif -%}
+  {%- if section.settings.show_stripes -%}
+    <div class="vq-fbanner__stripe vq-fbanner__stripe--top"></div>
+    <div class="vq-fbanner__stripe vq-fbanner__stripe--bot"></div>
+  {%- endif -%}
+  <div class="vq-fbanner__content vq-fi">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="vq-fbanner__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2 class="vq-fbanner__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    {%- if section.settings.subheading != blank -%}
+      <p class="vq-fbanner__sub">{{ section.settings.subheading | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+      <a class="vq-fbanner__btn" href="{{ section.settings.button_link }}"{% if section.settings.new_tab %} target="_blank" rel="noopener"{% endif %}>{{ section.settings.button_label | escape }}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image banner",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Without an image the banner is a solid colour with two thin accent lines."
+    },
+    {
+      "type": "range",
+      "id": "overlay",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "label": "Image overlay",
+      "default": 60
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "dark", "label": "Dark" },
+        { "value": "light", "label": "Light" }
+      ],
+      "default": "dark"
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "min": 320,
+      "max": 720,
+      "step": 20,
+      "unit": "px",
+      "label": "Height on desktop",
+      "default": 560
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stripes",
+      "label": "Show accent lines",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "New Drop"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Complete The Fit."
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Zip-ups, sweatpants, full sets — built to be worn together"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "new_tab",
+      "label": "Open link in a new tab",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image banner"
+    }
+  ]
+}
+{% endschema %}

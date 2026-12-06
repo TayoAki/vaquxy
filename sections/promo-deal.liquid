@@ -1,0 +1,144 @@
+{%- liquid
+  assign deal_collection = section.settings.collection
+  assign deal_count = section.settings.product_count
+  assign deal_sum = 0
+  if deal_collection != blank
+    for product in deal_collection.products limit: deal_count
+      assign deal_sum = deal_sum | plus: product.price
+    endfor
+  endif
+  assign deal_price_cents = section.settings.deal_price | times: 100
+-%}
+<section class="vq-promo vq-dark">
+  <div class="vq-promo__inner">
+    <div class="vq-promo__copy vq-fi">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="vq-promo__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="vq-promo__body">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a class="vq-promo__btn" href="{{ section.settings.button_link | default: deal_collection.url }}">{{ section.settings.button_label | escape }}</a>
+      {%- endif -%}
+      {%- if section.settings.show_countdown -%}
+        {%- render 'countdown', variant: 'promo', label: section.settings.countdown_label -%}
+      {%- endif -%}
+    </div>
+
+    {%- if deal_collection != blank and deal_collection.products.size > 0 -%}
+      <div class="vq-promo__showcase vq-fi">
+        <div class="vq-promo__boxes">
+          {%- for product in deal_collection.products limit: deal_count -%}
+            <a class="vq-promo__box" href="{{ product.url }}">
+              <span class="vq-promo__box-media">
+                {%- if product.featured_image -%}
+                  <img
+                    src="{{ product.featured_image | image_url: width: 320 }}"
+                    alt="{{ product.title | escape }}"
+                    width="320"
+                    height="320"
+                    loading="lazy"
+                  >
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'vq-placeholder' }}
+                {%- endif -%}
+              </span>
+              <span class="vq-promo__box-label">{{ product.price | money_without_trailing_zeros }}</span>
+            </a>
+          {%- endfor -%}
+        </div>
+        {%- if deal_price_cents > 0 -%}
+          <div class="vq-promo__totals">
+            <span class="vq-promo__total-lbl">{{ 'sections.promo_deal.total' | t }}:</span>
+            {%- if deal_sum > deal_price_cents -%}
+              <s class="vq-promo__total-was"><span class="visually-hidden">{{ 'products.product.price.regular_price' | t }} </span>{{ deal_sum | money_without_trailing_zeros }}</s>
+            {%- endif -%}
+            <span class="vq-promo__total-now">{{ deal_price_cents | money_without_trailing_zeros }}</span>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Deal promo",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "2 FOR $100"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Any 2 tees. Free shipping included."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop the deal"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "info": "Defaults to the deal collection."
+    },
+    {
+      "type": "header",
+      "content": "Deal showcase"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Deal collection",
+      "info": "The first products in this collection are shown as examples, with their real prices."
+    },
+    {
+      "type": "range",
+      "id": "product_count",
+      "min": 2,
+      "max": 3,
+      "step": 1,
+      "label": "Products to show",
+      "default": 2
+    },
+    {
+      "type": "number",
+      "id": "deal_price",
+      "label": "Deal price",
+      "info": "In your store currency, without symbol. The regular total of the shown products is struck through next to it when it is higher. This is display only — set up the actual discount in Shopify Discounts.",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "Countdown"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_countdown",
+      "label": "Show countdown",
+      "info": "Counts down to the offer end date in Theme settings > Promotion.",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "countdown_label",
+      "label": "Countdown label",
+      "default": "Ends in"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Deal promo"
+    }
+  ]
+}
+{% endschema %}

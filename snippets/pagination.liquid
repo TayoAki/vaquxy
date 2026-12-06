@@ -1,0 +1,23 @@
+{%- comment -%}
+  Numbered pagination. Params: paginate (the paginate object)
+{%- endcomment -%}
+{%- if paginate.pages > 1 -%}
+  {%- assign pg_current = paginate.current_page | append: '' -%}
+  <nav class="vq-pagination" aria-label="{{ 'general.pagination.label' | t }}">
+    {%- if paginate.previous -%}
+      <a href="{{ paginate.previous.url }}" rel="prev" aria-label="{{ 'general.previous' | t }}">&larr;</a>
+    {%- endif -%}
+    {%- for part in paginate.parts -%}
+      {%- if part.is_link -%}
+        <a href="{{ part.url }}" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">{{ part.title }}</a>
+      {%- elsif part.title == pg_current -%}
+        <span class="is-current" aria-current="page">{{ part.title }}</span>
+      {%- else -%}
+        <span class="is-gap" aria-hidden="true">{{ part.title }}</span>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if paginate.next -%}
+      <a href="{{ paginate.next.url }}" rel="next" aria-label="{{ 'general.next' | t }}">&rarr;</a>
+    {%- endif -%}
+  </nav>
+{%- endif -%}

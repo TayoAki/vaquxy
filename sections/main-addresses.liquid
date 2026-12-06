@@ -1,0 +1,223 @@
+{%- comment -%}
+  Classic customer addresses: add form, per-address edit forms (in <details>, so they open
+  without JavaScript) and delete forms. assets/customer.js fills the province menus and asks
+  for confirmation before an address is deleted.
+{%- endcomment -%}
+{%- liquid
+  assign account_title = 'customer.account.title' | t
+  assign addresses_title = 'customer.addresses.title' | t
+-%}
+{%- render 'breadcrumbs', parent_title: account_title, parent_url: routes.account_url, current: addresses_title -%}
+
+<div class="vq-page vq-page--narrow vq-stack">
+  <h1 class="vq-page__title">{{ addresses_title }}</h1>
+
+  {%- assign new_has_errors = false -%}
+  {%- capture new_form -%}
+    {%- form 'customer_address', customer.new_address -%}
+      {%- assign fid = 'new' -%}
+      {%- liquid
+        assign country_options = all_country_option_tags
+        if form.country != blank
+          assign country_needle = form.country | escape | prepend: 'value="' | append: '"'
+          assign country_selected = country_needle | append: ' selected'
+          assign country_options = country_options | replace: country_needle, country_selected
+        endif
+      -%}
+      {%- if form.errors -%}
+        {%- assign new_has_errors = true -%}
+        <div class="vq-form-msg vq-form-msg--error" role="alert" tabindex="-1" data-form-focus>
+          {{ form.errors | default_errors }}
+        </div>
+      {%- endif -%}
+      <div class="vq-cols-2">
+        <div class="vq-field">
+          <label class="vq-label" for="AddressFirstName-{{ fid }}">{{ 'customer.addresses.first_name' | t }}</label>
+          <input class="vq-input" type="text" name="address[first_name]" id="AddressFirstName-{{ fid }}" value="{{ form.first_name | escape }}" autocomplete="given-name">
+        </div>
+        <div class="vq-field">
+          <label class="vq-label" for="AddressLastName-{{ fid }}">{{ 'customer.addresses.last_name' | t }}</label>
+          <input class="vq-input" type="text" name="address[last_name]" id="AddressLastName-{{ fid }}" value="{{ form.last_name | escape }}" autocomplete="family-name">
+        </div>
+      </div>
+      <div class="vq-field">
+        <label class="vq-label" for="AddressCompany-{{ fid }}">{{ 'customer.addresses.company' | t }}</label>
+        <input class="vq-input" type="text" name="address[company]" id="AddressCompany-{{ fid }}" value="{{ form.company | escape }}" autocomplete="organization">
+      </div>
+      <div class="vq-field">
+        <label class="vq-label" for="AddressAddress1-{{ fid }}">{{ 'customer.addresses.address1' | t }}</label>
+        <input class="vq-input" type="text" name="address[address1]" id="AddressAddress1-{{ fid }}" value="{{ form.address1 | escape }}" autocomplete="address-line1">
+      </div>
+      <div class="vq-field">
+        <label class="vq-label" for="AddressAddress2-{{ fid }}">{{ 'customer.addresses.address2' | t }}</label>
+        <input class="vq-input" type="text" name="address[address2]" id="AddressAddress2-{{ fid }}" value="{{ form.address2 | escape }}" autocomplete="address-line2">
+      </div>
+      <div class="vq-cols-2">
+        <div class="vq-field">
+          <label class="vq-label" for="AddressCity-{{ fid }}">{{ 'customer.addresses.city' | t }}</label>
+          <input class="vq-input" type="text" name="address[city]" id="AddressCity-{{ fid }}" value="{{ form.city | escape }}" autocomplete="address-level2">
+        </div>
+        <div class="vq-field">
+          <label class="vq-label" for="AddressZip-{{ fid }}">{{ 'customer.addresses.zip' | t }}</label>
+          <input class="vq-input" type="text" name="address[zip]" id="AddressZip-{{ fid }}" value="{{ form.zip | escape }}" autocomplete="postal-code" autocapitalize="characters">
+        </div>
+      </div>
+      <div class="vq-cols-2">
+        <div class="vq-field">
+          <label class="vq-label" for="AddressCountry-{{ fid }}">{{ 'customer.addresses.country' | t }}</label>
+          <select class="vq-select" name="address[country]" id="AddressCountry-{{ fid }}" autocomplete="country-name" data-address-country data-default="{{ form.country | escape }}">
+            {{ country_options }}
+          </select>
+        </div>
+        <div class="vq-field" data-address-province-wrap>
+          <label class="vq-label" for="AddressProvince-{{ fid }}">{{ 'customer.addresses.province' | t }}</label>
+          <select class="vq-select" name="address[province]" id="AddressProvince-{{ fid }}" autocomplete="address-level1" data-address-province data-default="{{ form.province | escape }}">
+            {%- if form.province != blank -%}
+              <option value="{{ form.province | escape }}" selected>{{ form.province | escape }}</option>
+            {%- endif -%}
+          </select>
+        </div>
+      </div>
+      <div class="vq-field">
+        <label class="vq-label" for="AddressPhone-{{ fid }}">{{ 'customer.addresses.phone' | t }}</label>
+        <input class="vq-input" type="tel" name="address[phone]" id="AddressPhone-{{ fid }}" value="{{ form.phone | escape }}" autocomplete="tel">
+      </div>
+      <div class="vq-field">
+        <label class="vq-check" for="AddressDefault-{{ fid }}">
+          <input type="checkbox" name="address[default]" id="AddressDefault-{{ fid }}" value="1">
+          {{ 'customer.addresses.set_default' | t }}
+        </label>
+      </div>
+      <button type="submit" class="vq-btn">{{ 'customer.addresses.add' | t }}</button>
+    {%- endform -%}
+  {%- endcapture -%}
+
+  <details class="vq-toggle"{% if new_has_errors %} open{% endif %}>
+    <summary class="vq-btn">{{ 'customer.addresses.add_new' | t }}</summary>
+    <div class="vq-box">
+      <h2 class="vq-h3">{{ 'customer.addresses.add_new' | t }}</h2>
+      {{ new_form }}
+    </div>
+  </details>
+
+  {%- paginate customer.addresses by 5 -%}
+    {%- if customer.addresses.size > 0 -%}
+      <ul class="vq-stack">
+        {%- for address in customer.addresses -%}
+          {%- assign edit_has_errors = false -%}
+          {%- capture edit_form -%}
+            {%- form 'customer_address', address -%}
+              {%- assign fid = address.id -%}
+              {%- liquid
+                assign country_options = all_country_option_tags
+                if form.country != blank
+                  assign country_needle = form.country | escape | prepend: 'value="' | append: '"'
+                  assign country_selected = country_needle | append: ' selected'
+                  assign country_options = country_options | replace: country_needle, country_selected
+                endif
+              -%}
+              {%- if form.errors -%}
+                {%- assign edit_has_errors = true -%}
+                <div class="vq-form-msg vq-form-msg--error" role="alert" tabindex="-1" data-form-focus>
+                  {{ form.errors | default_errors }}
+                </div>
+              {%- endif -%}
+              <div class="vq-cols-2">
+                <div class="vq-field">
+                  <label class="vq-label" for="AddressFirstName-{{ fid }}">{{ 'customer.addresses.first_name' | t }}</label>
+                  <input class="vq-input" type="text" name="address[first_name]" id="AddressFirstName-{{ fid }}" value="{{ form.first_name | escape }}" autocomplete="given-name">
+                </div>
+                <div class="vq-field">
+                  <label class="vq-label" for="AddressLastName-{{ fid }}">{{ 'customer.addresses.last_name' | t }}</label>
+                  <input class="vq-input" type="text" name="address[last_name]" id="AddressLastName-{{ fid }}" value="{{ form.last_name | escape }}" autocomplete="family-name">
+                </div>
+              </div>
+              <div class="vq-field">
+                <label class="vq-label" for="AddressCompany-{{ fid }}">{{ 'customer.addresses.company' | t }}</label>
+                <input class="vq-input" type="text" name="address[company]" id="AddressCompany-{{ fid }}" value="{{ form.company | escape }}" autocomplete="organization">
+              </div>
+              <div class="vq-field">
+                <label class="vq-label" for="AddressAddress1-{{ fid }}">{{ 'customer.addresses.address1' | t }}</label>
+                <input class="vq-input" type="text" name="address[address1]" id="AddressAddress1-{{ fid }}" value="{{ form.address1 | escape }}" autocomplete="address-line1">
+              </div>
+              <div class="vq-field">
+                <label class="vq-label" for="AddressAddress2-{{ fid }}">{{ 'customer.addresses.address2' | t }}</label>
+                <input class="vq-input" type="text" name="address[address2]" id="AddressAddress2-{{ fid }}" value="{{ form.address2 | escape }}" autocomplete="address-line2">
+              </div>
+              <div class="vq-cols-2">
+                <div class="vq-field">
+                  <label class="vq-label" for="AddressCity-{{ fid }}">{{ 'customer.addresses.city' | t }}</label>
+                  <input class="vq-input" type="text" name="address[city]" id="AddressCity-{{ fid }}" value="{{ form.city | escape }}" autocomplete="address-level2">
+                </div>
+                <div class="vq-field">
+                  <label class="vq-label" for="AddressZip-{{ fid }}">{{ 'customer.addresses.zip' | t }}</label>
+                  <input class="vq-input" type="text" name="address[zip]" id="AddressZip-{{ fid }}" value="{{ form.zip | escape }}" autocomplete="postal-code" autocapitalize="characters">
+                </div>
+              </div>
+              <div class="vq-cols-2">
+                <div class="vq-field">
+                  <label class="vq-label" for="AddressCountry-{{ fid }}">{{ 'customer.addresses.country' | t }}</label>
+                  <select class="vq-select" name="address[country]" id="AddressCountry-{{ fid }}" autocomplete="country-name" data-address-country data-default="{{ form.country | escape }}">
+                    {{ country_options }}
+                  </select>
+                </div>
+                <div class="vq-field" data-address-province-wrap>
+                  <label class="vq-label" for="AddressProvince-{{ fid }}">{{ 'customer.addresses.province' | t }}</label>
+                  <select class="vq-select" name="address[province]" id="AddressProvince-{{ fid }}" autocomplete="address-level1" data-address-province data-default="{{ form.province | escape }}">
+                    {%- if form.province != blank -%}
+                      <option value="{{ form.province | escape }}" selected>{{ form.province | escape }}</option>
+                    {%- endif -%}
+                  </select>
+                </div>
+              </div>
+              <div class="vq-field">
+                <label class="vq-label" for="AddressPhone-{{ fid }}">{{ 'customer.addresses.phone' | t }}</label>
+                <input class="vq-input" type="tel" name="address[phone]" id="AddressPhone-{{ fid }}" value="{{ form.phone | escape }}" autocomplete="tel">
+              </div>
+              <div class="vq-field">
+                <label class="vq-check" for="AddressDefault-{{ fid }}">
+                  <input type="checkbox" name="address[default]" id="AddressDefault-{{ fid }}" value="1"{% if address == customer.default_address %} checked{% endif %}>
+                  {{ 'customer.addresses.set_default' | t }}
+                </label>
+              </div>
+              <button type="submit" class="vq-btn">{{ 'customer.addresses.update' | t }}</button>
+            {%- endform -%}
+          {%- endcapture -%}
+
+          <li class="vq-box vq-stack">
+            {%- if address == customer.default_address -%}
+              <h2 class="vq-h3">{{ 'customer.addresses.default' | t }}</h2>
+            {%- endif -%}
+            <div class="vq-text" id="Address-{{ address.id }}">{{ address | format_address }}</div>
+            <div class="vq-row">
+              <details class="vq-toggle"{% if edit_has_errors %} open{% endif %}>
+                <summary class="vq-btn vq-btn--outline vq-btn--sm" aria-describedby="Address-{{ address.id }}">
+                  {{- 'customer.addresses.edit' | t -}}
+                </summary>
+                {{ edit_form }}
+              </details>
+              <form method="post" action="{{ address.url }}" data-confirm="{{ 'customer.addresses.delete_confirm' | t }}">
+                <input type="hidden" name="_method" value="delete">
+                <button type="submit" class="vq-btn vq-btn--outline vq-btn--sm" aria-describedby="Address-{{ address.id }}">
+                  {{- 'customer.addresses.delete' | t -}}
+                </button>
+              </form>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      {%- render 'pagination', paginate: paginate -%}
+    {%- else -%}
+      <p class="vq-text">{{ 'customer.addresses.none' | t }}</p>
+    {%- endif -%}
+  {%- endpaginate -%}
+</div>
+
+<script src="{{ 'customer.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Addresses"
+}
+{% endschema %}

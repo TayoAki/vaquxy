@@ -1,0 +1,23 @@
+{%- comment -%}
+  Country / currency selector (Shopify Markets). Renders nothing for single-market shops.
+  Params: id (unique suffix), up (open the menu upwards)
+{%- endcomment -%}
+{%- if localization.available_countries.size > 1 -%}
+  {%- form 'localization', id: id, class: 'vq-locale__form' -%}
+    <div class="vq-locale{% if up %} vq-locale--up{% endif %}" data-locale>
+      <button type="button" class="vq-locale__toggle" data-locale-toggle aria-expanded="false" aria-controls="{{ id }}-menu" aria-label="{{ 'general.localization.label' | t }}">
+        <span>{{ localization.country.iso_code }} · {{ localization.country.currency.iso_code }}</span>
+        {%- render 'icon', name: 'chevron-down' -%}
+      </button>
+      <ul class="vq-locale__menu" id="{{ id }}-menu" hidden>
+        {%- for country in localization.available_countries -%}
+          <li>
+            <button type="submit" class="vq-locale__option" name="country_code" value="{{ country.iso_code }}"{% if country.iso_code == localization.country.iso_code %} aria-current="true"{% endif %}>
+              {{ country.name | escape }} · {{ country.currency.iso_code }} {{ country.currency.symbol }}
+            </button>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endform -%}
+{%- endif -%}

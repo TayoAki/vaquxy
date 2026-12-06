@@ -1,0 +1,66 @@
+{%- comment -%}
+  Rendered through the Predictive Search API (?section_id=predictive-search) and injected
+  into the search overlay by theme.js.
+{%- endcomment -%}
+{%- if predictive_search.performed -%}
+  {%- liquid
+    assign ps_products = predictive_search.resources.products
+    assign ps_collections = predictive_search.resources.collections
+    assign ps_pages = predictive_search.resources.pages
+    assign ps_total = ps_products.size | plus: ps_collections.size | plus: ps_pages.size
+  -%}
+  {%- if ps_total == 0 -%}
+    <div class="vq-search__status">{{ 'search.no_results' | t: terms: predictive_search.terms }}</div>
+  {%- else -%}
+    {%- if ps_products.size > 0 -%}
+      <p class="vq-search__count">{{ 'search.products' | t }}</p>
+      <div class="vq-search__grid">
+        {%- for product in ps_products -%}
+          <a class="vq-search__item" href="{{ product.url }}">
+            <div class="vq-search__img">
+              {%- if product.featured_image -%}
+                <img
+                  src="{{ product.featured_image | image_url: width: 320 }}"
+                  alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                  width="320"
+                  height="320"
+                  loading="lazy"
+                >
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag: 'vq-placeholder' }}
+              {%- endif -%}
+            </div>
+            <span class="vq-search__title">{{ product.title | escape }}</span>
+            <span class="vq-search__price">
+              {%- if product.compare_at_price > product.price -%}
+                <s>{{ product.compare_at_price | money }}</s><span class="is-sale">{{ product.price | money }}</span>
+              {%- else -%}
+                {{ product.price | money }}
+              {%- endif -%}
+            </span>
+          </a>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+    {%- if ps_collections.size > 0 or ps_pages.size > 0 -%}
+      <div class="vq-search__links">
+        {%- for collection in ps_collections -%}
+          <a href="{{ collection.url }}">{{ collection.title | escape }}</a>
+        {%- endfor -%}
+        {%- for page in ps_pages -%}
+          <a href="{{ page.url }}">{{ page.title | escape }}</a>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+    <div class="vq-search__more">
+      <a class="vq-link" href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&options%5Bprefix%5D=last">{{ 'search.view_all' | t: terms: predictive_search.terms }} &rarr;</a>
+    </div>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Predictive search",
+  "settings": []
+}
+{% endschema %}

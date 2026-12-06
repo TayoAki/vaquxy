@@ -1,0 +1,105 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="{{ settings.color_text | default: '#0e0e0e' }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    {%- comment -%} Fonts need the crossorigin attribute to be reused by @font-face, so plain link tags are used here. {%- endcomment -%}
+    {% # theme-check-disable AssetPreload %}
+    <link rel="preload" as="font" type="font/woff2" href="{{ 'bebas-neue-latin-400-normal.woff2' | asset_url }}" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="{{ 'dm-sans-latin-wght-normal.woff2' | asset_url }}" crossorigin>
+    {% # theme-check-enable AssetPreload %}
+
+    <title>
+      {{- page_title -}}
+      {%- if current_tags -%}
+        {%- assign meta_tags = current_tags | join: ', ' %} &ndash; {{ 'general.meta.tagged' | t: tags: meta_tags -}}
+      {%- endif -%}
+      {%- if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    {%- render 'meta-tags' -%}
+
+    <script>
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+    </script>
+
+    {%- render 'css-variables' -%}
+    <link rel="stylesheet" href="{{ 'theme.css' | asset_url }}">
+
+    <script>
+      window.theme = {
+        routes: {
+          root: {{ routes.root_url | json }},
+          cart: {{ routes.cart_url | json }},
+          cartAdd: {{ routes.cart_add_url | json }},
+          cartChange: {{ routes.cart_change_url | json }},
+          search: {{ routes.search_url | json }},
+          predictiveSearch: {{ routes.predictive_search_url | json }}
+        },
+        moneyFormat: {{ shop.money_format | json }},
+        cartType: {{ settings.cart_type | default: 'drawer' | json }},
+        template: {{ template.name | json }},
+        strings: {
+          addToCart: {{ 'products.product.add_to_cart' | t | json }},
+          soldOut: {{ 'products.product.sold_out' | t | json }},
+          unavailable: {{ 'products.product.unavailable' | t | json }},
+          selectOption: {{ 'products.product.select_option' | t: option: '[option]' | json }},
+          added: {{ 'products.product.added' | t | json }},
+          viewDetails: {{ 'products.card.view_details' | t | json }},
+          quickShop: {{ 'products.card.quick_shop' | t | json }},
+          goToSlide: {{ 'products.product.media.go_to' | t: index: '[index]' | json }},
+          loading: {{ 'general.loading' | t | json }},
+          cartError: {{ 'cart.error' | t | json }},
+          searching: {{ 'search.searching' | t | json }},
+          wishlistEmpty: {{ 'wishlist.empty' | t | json }},
+          wishlistAdded: {{ 'wishlist.added' | t | json }},
+          wishlistRemoved: {{ 'wishlist.removed' | t | json }},
+          remove: {{ 'cart.remove' | t | json }},
+          from: {{ 'products.product.price.from' | t | json }},
+          previous: {{ 'general.previous' | t | json }},
+          next: {{ 'general.next' | t | json }},
+          showing: {{ 'collections.showing' | t: shown: '[shown]', total: '[total]' | json }}
+        }
+      };
+    </script>
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+
+    {{ content_for_header }}
+  </head>
+
+  <body class="template-{{ template.name | handleize }}{% if template.suffix != blank %} template-{{ template.name | handleize }}-{{ template.suffix | handleize }}{% endif %}">
+    <a class="vq-skip" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
+
+    {% sections 'header-group' %}
+
+    <main id="MainContent" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    {% section 'cart-drawer' %}
+
+    {%- if settings.enable_quick_shop -%}
+      {%- render 'quick-shop' -%}
+    {%- endif -%}
+    {%- if settings.enable_wishlist -%}
+      {%- render 'wishlist-drawer' -%}
+    {%- endif -%}
+
+    <div class="vq-toast" data-toast role="status" aria-live="polite"></div>
+  </body>
+</html>

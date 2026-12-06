@@ -1,0 +1,228 @@
+{%- liquid
+  assign per_page = section.settings.products_per_page
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+  assign side_menu = section.settings.menu
+  assign has_filters = false
+  if section.settings.enable_filters and collection.filters.size > 0
+    assign has_filters = true
+  endif
+  assign show_sidebar = false
+  if has_filters or side_menu.links.size > 0
+    assign show_sidebar = true
+  endif
+  assign active_count = 0
+  if has_filters
+    for filter in collection.filters
+      assign active_count = active_count | plus: filter.active_values.size
+      if filter.type == 'price_range'
+        if filter.min_value.value != null or filter.max_value.value != null
+          assign active_count = active_count | plus: 1
+        endif
+      endif
+    endfor
+  endif
+-%}
+
+{%- render 'breadcrumbs', current: collection.title -%}
+
+{%- paginate collection.products by per_page -%}
+  <div data-collection data-section-id="{{ section.id }}">
+    <div class="vq-page-header">
+      <div>
+        <h1 class="vq-page-header__title">{{ collection.title | escape }}</h1>
+        <p class="vq-page-header__count">{{ 'collections.count' | t: count: collection.products_count }}</p>
+      </div>
+      {%- if section.settings.enable_sorting -%}
+        <div class="vq-page-header__right">
+          <label class="visually-hidden" for="SortBy-{{ section.id }}">{{ 'collections.sort.title' | t }}</label>
+          <select class="vq-sort" id="SortBy-{{ section.id }}" data-sort>
+            {%- for option in collection.sort_options -%}
+              <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+            {%- endfor -%}
+          </select>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.show_description and collection.description != blank -%}
+      <div class="vq-coll-desc vq-rte">{{ collection.description }}</div>
+    {%- endif -%}
+
+    {%- if show_sidebar or section.settings.enable_sorting -%}
+      <div class="vq-mbar vq-js-only">
+        {%- if show_sidebar -%}
+          <button type="button" class="vq-mbar__btn" data-sheet-open="filter" aria-haspopup="dialog">
+            {%- render 'icon', name: 'filter' -%}
+            {{ 'collections.filters.title' | t }}
+            {%- if active_count > 0 -%}
+              <span class="vq-mbar__dot" aria-hidden="true"></span>
+            {%- endif -%}
+          </button>
+        {%- endif -%}
+        {%- if section.settings.enable_sorting -%}
+          <button type="button" class="vq-mbar__btn" data-sheet-open="sort" aria-haspopup="dialog">
+            {%- render 'icon', name: 'sort' -%}
+            {{ 'collections.sort.title' | t }}
+          </button>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if active_count > 0 -%}
+      <div class="vq-active">
+        <span class="vq-active__label">{{ 'collections.filters.active' | t }}</span>
+        {%- for filter in collection.filters -%}
+          {%- for value in filter.active_values -%}
+            <a class="vq-chip" href="{{ value.url_to_remove }}">
+              {{ filter.label | escape }}: {{ value.label | escape }}
+              <span class="vq-chip__x" aria-hidden="true">&times;</span>
+              <span class="visually-hidden">{{ 'collections.filters.remove' | t }}</span>
+            </a>
+          {%- endfor -%}
+          {%- if filter.type == 'price_range' -%}
+            {%- if filter.min_value.value != null or filter.max_value.value != null -%}
+              <a class="vq-chip" href="{{ filter.url_to_remove }}">
+                {{ filter.min_value.value | default: 0 | money }} &ndash; {{ filter.max_value.value | default: filter.range_max | money }}
+                <span class="vq-chip__x" aria-hidden="true">&times;</span>
+                <span class="visually-hidden">{{ 'collections.filters.remove' | t }}</span>
+              </a>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+        <a class="vq-active__clear" href="{{ collection.url }}?sort_by={{ sort_by }}">{{ 'collections.filters.clear_all' | t }}</a>
+      </div>
+    {%- endif -%}
+
+    <div class="vq-catalog{% unless show_sidebar %} vq-catalog--full{% endunless %}">
+      {%- if show_sidebar -%}
+        <aside class="vq-sidebar" aria-label="{{ 'collections.filters.title' | t }}">
+          {%- render 'facets', results: collection, form_action: collection.url, prefix: 'side', menu: side_menu, sort_by: sort_by, show_filters: has_filters -%}
+        </aside>
+      {%- endif -%}
+
+      <div class="vq-catalog__main">
+        {%- if collection.products.size == 0 -%}
+          <div class="vq-empty">
+            <h2 class="vq-empty__heading">{{ 'collections.no_products' | t }}</h2>
+            <p class="vq-empty__text">
+              {%- if active_count > 0 -%}
+                <a href="{{ collection.url }}">{{ 'collections.filters.clear_all' | t }}</a>
+              {%- else -%}
+                <a href="{{ routes.all_products_collection_url }}">{{ 'general.continue_shopping' | t }}</a>
+              {%- endif -%}
+            </p>
+          </div>
+        {%- else -%}
+          <div class="vq-grid" data-grid style="--vq-grid-cols: {{ section.settings.columns }};">
+            {%- for product in collection.products -%}
+              {%- liquid
+                assign card_eager = false
+                if forloop.index <= 4
+                  assign card_eager = true
+                endif
+              -%}
+              {%- render 'product-card', product: product, eager: card_eager, sizes: '(min-width: 1200px) 290px, (min-width: 900px) 28vw, 46vw' -%}
+            {%- endfor -%}
+          </div>
+
+          {%- if paginate.next and paginate.current_page == 1 -%}
+            {%- assign shown = paginate.current_offset | plus: collection.products.size -%}
+            <div class="vq-more vq-js-only" data-more>
+              <a class="vq-btn vq-btn--outline vq-more__btn" href="{{ paginate.next.url }}" data-load-more>{{ 'collections.load_more' | t }}</a>
+              <p class="vq-more__count" data-more-count data-shown="{{ shown }}" data-total="{{ paginate.items }}">{{ 'collections.showing' | t: shown: shown, total: paginate.items }}</p>
+            </div>
+          {%- endif -%}
+          {%- render 'pagination', paginate: paginate -%}
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="vq-sheet-overlay" data-sheet-overlay></div>
+    {%- if show_sidebar -%}
+      <div class="vq-sheet" data-sheet="filter" role="dialog" aria-modal="true" aria-labelledby="FilterSheetTitle">
+        <div class="vq-sheet__handle" aria-hidden="true"></div>
+        <div class="vq-sheet__header">
+          <h2 class="vq-sheet__title" id="FilterSheetTitle">{{ 'collections.filters.title' | t }}</h2>
+          <button type="button" class="vq-sheet__close" data-sheet-close aria-label="{{ 'general.close' | t }}">&times;</button>
+        </div>
+        <div class="vq-sheet__body">
+          {%- render 'facets', results: collection, form_action: collection.url, prefix: 'sheet', menu: side_menu, sort_by: sort_by, show_filters: has_filters, show_apply: has_filters -%}
+        </div>
+      </div>
+    {%- endif -%}
+    {%- if section.settings.enable_sorting -%}
+      <div class="vq-sheet" data-sheet="sort" role="dialog" aria-modal="true" aria-labelledby="SortSheetTitle">
+        <div class="vq-sheet__handle" aria-hidden="true"></div>
+        <div class="vq-sheet__header">
+          <h2 class="vq-sheet__title" id="SortSheetTitle">{{ 'collections.sort.title' | t }}</h2>
+          <button type="button" class="vq-sheet__close" data-sheet-close aria-label="{{ 'general.close' | t }}">&times;</button>
+        </div>
+        <div class="vq-sheet__body">
+          {%- for option in collection.sort_options -%}
+            <button type="button" class="vq-sort-opt{% if option.value == sort_by %} is-active{% endif %}" data-sort-option="{{ option.value | escape }}"{% if option.value == sort_by %} aria-current="true"{% endif %}>
+              {{ option.name | escape }}
+              <span class="vq-sort-opt__check" aria-hidden="true"></span>
+            </button>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Product grid",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "label": "Products per page",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "min": 3,
+      "max": 5,
+      "step": 1,
+      "label": "Columns on desktop",
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show collection description",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Filtering and sorting"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "Enable sorting",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filters",
+      "label": "Enable filters",
+      "info": "Manage which filters appear with the Shopify Search & Discovery app.",
+      "default": true
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Category links",
+      "info": "Shown above the filters so shoppers can jump between collections.",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

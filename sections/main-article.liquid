@@ -1,0 +1,164 @@
+{%- render 'breadcrumbs', parent_title: blog.title, parent_url: blog.url, current: article.title -%}
+
+<article class="vq-page vq-page--narrow">
+  <h1 class="vq-page__title">{{ article.title | escape }}</h1>
+
+  {%- if section.settings.show_date or section.settings.show_author -%}
+    <p class="vq-article__meta">
+      {%- if section.settings.show_date -%}
+        {{ article.published_at | time_tag: format: 'date' }}
+      {%- endif -%}
+      {%- if section.settings.show_date and section.settings.show_author %} &middot; {% endif -%}
+      {%- if section.settings.show_author -%}
+        {{ 'blogs.article.by_author' | t: author: article.author }}
+      {%- endif -%}
+    </p>
+  {%- endif -%}
+
+  {%- if article.image -%}
+    {%- assign hero_ratio = article.image.aspect_ratio | default: 1.778 -%}
+    <div class="vq-article__hero">
+      <img
+        src="{{ article.image | image_url: width: 1600 }}"
+        srcset="{{ article.image | image_url: width: 800 }} 800w, {{ article.image | image_url: width: 1200 }} 1200w, {{ article.image | image_url: width: 1600 }} 1600w"
+        sizes="(min-width: 856px) 760px, 100vw"
+        alt="{{ article.image.alt | escape }}"
+        width="1600"
+        height="{{ 1600 | divided_by: hero_ratio | round }}"
+        loading="eager"
+        decoding="async"
+      >
+    </div>
+  {%- endif -%}
+
+  <div class="vq-rte">{{ article.content }}</div>
+
+  <div class="vq-article__block">
+    <a class="vq-link" href="{{ blog.url }}">&larr; {{ 'blogs.article.back_to_blog' | t: title: blog.title }}</a>
+  </div>
+
+  {%- if blog.comments_enabled? -%}
+    {%- if article.comments_count > 0 -%}
+      <section class="vq-article__block" id="comments" aria-labelledby="CommentsHeading-{{ section.id }}">
+        <h2 class="vq-h2" id="CommentsHeading-{{ section.id }}">
+          {{- 'blogs.article.comments' | t: count: article.comments_count -}}
+        </h2>
+
+        {%- paginate article.comments by 10 -%}
+          {%- for comment in article.comments -%}
+            <div class="vq-comment" id="{{ comment.id }}">
+              <div class="vq-rte">{{ comment.content }}</div>
+              <p class="vq-comment__meta">
+                {{- comment.author | escape }} &middot; {{ comment.created_at | time_tag: format: 'date' -}}
+              </p>
+            </div>
+          {%- endfor -%}
+          {%- render 'pagination', paginate: paginate -%}
+        {%- endpaginate -%}
+      </section>
+    {%- endif -%}
+
+    <div class="vq-article__block">
+      {%- form 'new_comment', article -%}
+        {%- assign comment_error_id = 'CommentErrors-' | append: section.id -%}
+        <h2 class="vq-h2">{{ 'blogs.article.comment_form_title' | t }}</h2>
+
+        {%- if form.posted_successfully? -%}
+          <p class="vq-form-msg vq-form-msg--success" role="status" tabindex="-1" data-form-focus>
+            {%- if blog.moderated? -%}
+              {{ 'blogs.article.success_moderated' | t }}
+            {%- else -%}
+              {{ 'blogs.article.success' | t }}
+            {%- endif -%}
+          </p>
+        {%- elsif form.errors -%}
+          <div class="vq-form-msg vq-form-msg--error" id="{{ comment_error_id }}" role="alert" tabindex="-1" data-form-focus>
+            {{ form.errors | default_errors }}
+          </div>
+        {%- endif -%}
+
+        <div class="vq-cols-2">
+          <div class="vq-field">
+            <label class="vq-label" for="CommentAuthor-{{ section.id }}">{{ 'blogs.article.name' | t }}</label>
+            <input
+              class="vq-input"
+              type="text"
+              name="comment[author]"
+              id="CommentAuthor-{{ section.id }}"
+              value="{{ form.author | escape }}"
+              autocomplete="name"
+              required
+              {% if form.errors contains 'author' %}
+                aria-invalid="true"
+                aria-describedby="{{ comment_error_id }}"
+              {% endif %}
+            >
+          </div>
+          <div class="vq-field">
+            <label class="vq-label" for="CommentEmail-{{ section.id }}">{{ 'blogs.article.email' | t }}</label>
+            <input
+              class="vq-input"
+              type="email"
+              name="comment[email]"
+              id="CommentEmail-{{ section.id }}"
+              value="{{ form.email | escape }}"
+              autocomplete="email"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+              required
+              {% if form.errors contains 'email' %}
+                aria-invalid="true"
+                aria-describedby="{{ comment_error_id }}"
+              {% endif %}
+            >
+          </div>
+        </div>
+
+        <div class="vq-field">
+          <label class="vq-label" for="CommentBody-{{ section.id }}">{{ 'blogs.article.message' | t }}</label>
+          <textarea
+            class="vq-textarea"
+            name="comment[body]"
+            id="CommentBody-{{ section.id }}"
+            rows="5"
+            required
+            {% if form.errors contains 'body' %}
+              aria-invalid="true"
+              aria-describedby="{{ comment_error_id }}"
+            {% endif %}
+          >
+            {{- form.body | escape -}}
+          </textarea>
+        </div>
+
+        <div class="vq-stack">
+          {%- if blog.moderated? -%}
+            <p class="vq-text">{{ 'blogs.article.moderated' | t }}</p>
+          {%- endif -%}
+          <button type="submit" class="vq-btn">{{ 'blogs.article.post' | t }}</button>
+        </div>
+      {%- endform -%}
+    </div>
+  {%- endif -%}
+</article>
+
+{% schema %}
+{
+  "name": "Blog post",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Show author",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

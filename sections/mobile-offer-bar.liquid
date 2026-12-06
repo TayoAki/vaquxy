@@ -1,0 +1,67 @@
+{%- liquid
+  assign bar_show = true
+  if section.settings.visibility == 'home' and template.name != 'index'
+    assign bar_show = false
+  endif
+  if template.name == 'cart' or template.name == 'product'
+    assign bar_show = false
+  endif
+-%}
+{%- if bar_show and section.settings.title != blank -%}
+  <aside class="vq-bar" data-offer-bar aria-label="{{ 'sections.offer_bar.label' | t }}">
+    <div class="vq-bar__text">
+      <span class="vq-bar__title">{{ section.settings.title | escape }}</span>
+      {%- if section.settings.subtitle != blank -%}
+        <span class="vq-bar__sub">{{ section.settings.subtitle | escape }}</span>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+      <a class="vq-bar__btn" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+    {%- endif -%}
+  </aside>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Mobile offer bar",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "A bar pinned to the bottom of the screen on phones and small tablets. It is not shown on product or cart pages so it never covers the buy buttons."
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "2 FOR $100"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subheading",
+      "default": "Free shipping included"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "select",
+      "id": "visibility",
+      "label": "Show on",
+      "options": [
+        { "value": "all", "label": "All pages" },
+        { "value": "home", "label": "Home page only" }
+      ],
+      "default": "all"
+    }
+  ]
+}
+{% endschema %}

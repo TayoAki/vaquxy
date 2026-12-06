@@ -1,0 +1,33 @@
+{%- comment -%}
+  Collection tile.
+  Params: collection (may be blank in the editor), image (optional override), title (optional override),
+          attributes (optional block.shopify_attributes)
+{%- endcomment -%}
+{%- liquid
+  assign cc_image = image | default: collection.image
+  assign cc_contain = false
+  if cc_image == blank and collection.products.first.featured_image
+    assign cc_image = collection.products.first.featured_image
+    assign cc_contain = true
+  endif
+  assign cc_placeholder = 'sections.collection_list.placeholder' | t
+  assign cc_title = title | default: collection.title | default: cc_placeholder
+-%}
+{%- capture cc_inner -%}
+  <div class="vq-cat__bg{% if cc_contain %} vq-cat__bg--contain{% endif %}">
+    {%- if cc_image != blank -%}
+      {%- render 'responsive-image', image: cc_image, sizes: '(min-width: 900px) 33vw, 50vw', max_width: 1200, alt: cc_title -%}
+    {%- else -%}
+      {{ 'collection-1' | placeholder_svg_tag: 'vq-placeholder' }}
+    {%- endif -%}
+  </div>
+  <div class="vq-cat__content">
+    <h3 class="vq-cat__name">{{ cc_title | escape }}</h3>
+    <span class="vq-cat__arrow" aria-hidden="true">{{ 'sections.collection_list.shop' | t }} &rarr;</span>
+  </div>
+{%- endcapture -%}
+{%- if collection != blank -%}
+  <a class="vq-cat" href="{{ collection.url }}" {{ attributes }}>{{ cc_inner }}</a>
+{%- else -%}
+  <div class="vq-cat" {{ attributes }}>{{ cc_inner }}</div>
+{%- endif -%}

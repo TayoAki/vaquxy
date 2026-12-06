@@ -1,0 +1,113 @@
+{%- liquid
+  assign rail_collection = section.settings.collection
+  assign rail_limit = section.settings.limit
+  assign rail_title = section.settings.title | default: rail_collection.title
+-%}
+<section class="vq-rail{% if section.settings.alt_background %} vq-rail--alt{% endif %}">
+  <div class="vq-rail__header vq-fi">
+    <h2 class="vq-rail__title">
+      {{- rail_title | escape -}}
+      {%- if section.settings.badge != blank -%}
+        <span class="vq-badge vq-badge--{{ section.settings.badge_style }}">{{ section.settings.badge | escape }}</span>
+      {%- endif -%}
+    </h2>
+    {%- if section.settings.show_view_all and rail_collection != blank -%}
+      <a class="vq-link" href="{{ rail_collection.url }}">{{ 'general.view_all' | t }} &rarr;<span class="visually-hidden"> {{ rail_title | escape }}</span></a>
+    {%- endif -%}
+  </div>
+
+  {%- if rail_collection != blank and rail_collection.products.size > 0 -%}
+    <div class="vq-rail__grid" style="--vq-rail-cols: {{ section.settings.columns }};">
+      {%- for product in rail_collection.products limit: rail_limit -%}
+        <div class="vq-fi">
+          {%- render 'product-card', product: product -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  {%- elsif rail_collection != blank -%}
+    <p class="vq-rail__empty">{{ 'collections.empty' | t }}</p>
+  {%- else -%}
+    <div class="vq-rail__grid" style="--vq-rail-cols: {{ section.settings.columns }};">
+      {%- for i in (1..section.settings.columns) -%}
+        <article class="vq-card">
+          <div class="vq-card__media">{{ 'product-1' | placeholder_svg_tag: 'vq-placeholder' }}</div>
+          <div class="vq-card__info">
+            <h3 class="vq-card__name">{{ 'products.card.placeholder_title' | t }}</h3>
+            <div class="vq-card__price">{{ 1999 | money }}</div>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "info": "Leave empty to use the collection title."
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge"
+    },
+    {
+      "type": "select",
+      "id": "badge_style",
+      "label": "Badge style",
+      "options": [
+        { "value": "best", "label": "Outline" },
+        { "value": "sale", "label": "Black" },
+        { "value": "new", "label": "Accent" }
+      ],
+      "default": "best"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "label": "Products to show",
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "min": 4,
+      "max": 6,
+      "step": 1,
+      "label": "Columns on desktop",
+      "default": 6
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show \"View all\" link",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "alt_background",
+      "label": "Use alternate background",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured collection"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,347 @@
+{
+  "accessibility": {
+    "skip_to_content": "Skip to content"
+  },
+  "general": {
+    "back_to_top": "Back to top",
+    "back_to_home": "Back to home",
+    "close": "Close",
+    "continue_shopping": "Continue shopping",
+    "loading": "Loading…",
+    "next": "Next",
+    "previous": "Previous",
+    "view_all": "View all",
+    "breadcrumbs": {
+      "label": "Breadcrumb",
+      "home": "Home"
+    },
+    "countdown": {
+      "label": "Offer ends in",
+      "days": "Days",
+      "hours": "Hours",
+      "minutes": "Mins",
+      "seconds": "Secs",
+      "hrs": "Hrs",
+      "min": "Min",
+      "sec": "Sec"
+    },
+    "localization": {
+      "label": "Country/region"
+    },
+    "meta": {
+      "page": "Page {{ page }}",
+      "tagged": "Tagged “{{ tags }}”"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "page": "Page {{ number }}"
+    }
+  },
+  "newsletter": {
+    "email_label": "Email address",
+    "email_placeholder": "Enter your email",
+    "subscribe": "Subscribe",
+    "success": "Thanks for subscribing."
+  },
+  "products": {
+    "card": {
+      "quick_shop": "Quick shop",
+      "view_details": "View full details",
+      "previous_photo": "Previous photo",
+      "next_photo": "Next photo",
+      "placeholder_title": "Example product"
+    },
+    "product": {
+      "add_to_cart": "Add to cart",
+      "added": "Added to cart",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "on_sale": "Sale",
+      "quantity": "Quantity",
+      "decrease_quantity": "Decrease quantity",
+      "increase_quantity": "Increase quantity",
+      "variant": "Variant",
+      "select_option": "Please select: {{ option }}",
+      "size_guide": "Size guide",
+      "you_save": "You save {{ amount }}",
+      "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
+      "media": {
+        "go_to": "Go to image {{ index }}"
+      },
+      "price": {
+        "price": "Price",
+        "regular_price": "Regular price",
+        "sale_price": "Sale price",
+        "from": "From"
+      }
+    }
+  },
+  "collections": {
+    "count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    },
+    "empty": "No products in this collection yet.",
+    "no_products": "No products found",
+    "load_more": "Load more",
+    "showing": "Showing {{ shown }} of {{ total }}",
+    "sort": {
+      "title": "Sort"
+    },
+    "filters": {
+      "title": "Filter",
+      "shop": "Shop",
+      "active": "Filters:",
+      "clear_all": "Clear all",
+      "remove": "Remove filter",
+      "apply": "Go",
+      "apply_filters": "Apply filters",
+      "from": "Minimum price",
+      "to": "Maximum price"
+    }
+  },
+  "cart": {
+    "title": "Your cart",
+    "drawer_title": "Review Your Cart",
+    "empty": "Your cart is empty.",
+    "empty_text": "Nothing here yet. Start with the latest drop.",
+    "subtotal": "Subtotal",
+    "summary": "Order summary",
+    "note": "Order note",
+    "checkout": "Checkout",
+    "view_cart": "View cart",
+    "update": "Update cart",
+    "remove": "Remove",
+    "remove_item": "Remove {{ title }}",
+    "quantity_for": "Quantity for {{ title }}",
+    "decrease": "Decrease quantity for {{ title }}",
+    "increase": "Increase quantity for {{ title }}",
+    "error": "Something went wrong. Please try again."
+  },
+  "search": {
+    "title": "Search",
+    "results_title": "Search results",
+    "placeholder": "Search products…",
+    "submit": "Search",
+    "searching": "Searching…",
+    "products": "Products",
+    "article": "Article",
+    "page": "Page",
+    "no_results": "No results for “{{ terms }}”. Check the spelling or try a different word.",
+    "results_count": {
+      "one": "{{ count }} result for “{{ terms }}”",
+      "other": "{{ count }} results for “{{ terms }}”"
+    },
+    "view_all": "View all results for “{{ terms }}”"
+  },
+  "wishlist": {
+    "title": "Wishlist",
+    "toggle": "Save {{ title }} to wishlist",
+    "empty": "Your wishlist is empty.",
+    "added": "Saved to wishlist",
+    "removed": "Removed from wishlist",
+    "note": "Saved items are stored in this browser only."
+  },
+  "sections": {
+    "header": {
+      "menu": "Menu",
+      "navigation": "Main",
+      "account": "Account",
+      "cart": "Cart"
+    },
+    "footer": {
+      "email_us": "Email us",
+      "social": "Social media",
+      "payments": "Secure payments",
+      "rights": "All rights reserved."
+    },
+    "offer_bar": {
+      "label": "Current offer"
+    },
+    "trust_bar": {
+      "label": "Shipping information"
+    },
+    "collection_list": {
+      "shop": "Shop",
+      "placeholder": "Collection"
+    },
+    "promo_deal": {
+      "total": "Total"
+    }
+  },
+  "customer": {
+    "login": {
+      "title": "Login",
+      "email": "Email",
+      "password": "Password",
+      "forgot_password": "Forgot your password?",
+      "sign_in": "Sign in",
+      "new_customer": "New customer?",
+      "create_account": "Create account",
+      "guest_title": "Continue as a guest",
+      "guest_continue": "Continue"
+    },
+    "recover": {
+      "title": "Reset your password",
+      "subtext": "We will send you an email to reset your password.",
+      "email": "Email",
+      "submit": "Send reset email",
+      "success": "We've sent you an email with a link to update your password."
+    },
+    "register": {
+      "title": "Create account",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create account",
+      "have_account": "Already have an account?",
+      "sign_in": "Sign in"
+    },
+    "activate_account": {
+      "title": "Activate account",
+      "subtext": "Create your password to activate your account.",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "submit": "Activate account",
+      "cancel": "Decline invitation"
+    },
+    "reset_password": {
+      "title": "Reset password",
+      "subtext": "Enter a new password for your account.",
+      "password": "New password",
+      "password_confirm": "Confirm new password",
+      "submit": "Reset password"
+    },
+    "account": {
+      "title": "Account",
+      "log_out": "Log out",
+      "details": "Account details",
+      "default_address": "Default address",
+      "view_addresses": {
+        "one": "View address ({{ count }})",
+        "other": "View addresses ({{ count }})"
+      }
+    },
+    "orders": {
+      "title": "Order history",
+      "order_number": "Order",
+      "date": "Date",
+      "payment_status": "Payment status",
+      "fulfillment_status": "Fulfillment status",
+      "total": "Total",
+      "none": "You haven't placed any orders yet.",
+      "view_order": "View order {{ name }}"
+    },
+    "order": {
+      "title": "Order {{ name }}",
+      "date_html": "Placed on {{ date }}",
+      "cancelled_html": "Order cancelled on {{ date }}",
+      "cancelled_reason": "Reason: {{ reason }}",
+      "items": "Order items",
+      "summary": "Order summary",
+      "product": "Product",
+      "sku": "SKU",
+      "price": "Price",
+      "quantity": "Quantity",
+      "total": "Total",
+      "regular_price": "Regular price",
+      "sale_price": "Sale price",
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "shipping": "Shipping",
+      "tax": "Tax",
+      "duties": "Duties",
+      "refunded": "Refunded",
+      "fulfilled_at_html": "Fulfilled {{ date }}",
+      "track_shipment": "Track shipment",
+      "payment_status": "Payment status",
+      "fulfillment_status": "Fulfillment status",
+      "billing_address": "Billing address",
+      "shipping_address": "Shipping address"
+    },
+    "addresses": {
+      "title": "Addresses",
+      "add_new": "Add a new address",
+      "add": "Add address",
+      "update": "Update address",
+      "edit": "Edit",
+      "delete": "Delete",
+      "delete_confirm": "Are you sure you want to delete this address?",
+      "default": "Default address",
+      "none": "You haven't saved any addresses yet.",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "company": "Company",
+      "address1": "Address",
+      "address2": "Apartment, suite, etc.",
+      "city": "City",
+      "country": "Country/region",
+      "province": "State/province",
+      "zip": "Postal/ZIP code",
+      "phone": "Phone",
+      "set_default": "Set as default address"
+    }
+  },
+  "blogs": {
+    "blog": {
+      "empty_heading": "No posts yet"
+    },
+    "article": {
+      "by_author": "By {{ author }}",
+      "back_to_blog": "Back to {{ title }}",
+      "comments": {
+        "one": "{{ count }} comment",
+        "other": "{{ count }} comments"
+      },
+      "comment_form_title": "Leave a comment",
+      "name": "Name",
+      "email": "Email",
+      "message": "Comment",
+      "moderated": "Comments are approved before they are published.",
+      "post": "Post comment",
+      "success": "Your comment was posted.",
+      "success_moderated": "Your comment was submitted and will appear once it has been approved."
+    }
+  },
+  "templates": {
+    "contact": {
+      "form": {
+        "name": "Name",
+        "email": "Email",
+        "phone": "Phone number (optional)",
+        "message": "Message",
+        "send": "Send message",
+        "post_success": "Thanks for contacting us. We'll get back to you as soon as possible.",
+        "error_heading": "Please adjust the following:"
+      }
+    },
+    "page_404": {
+      "title": "Page not found",
+      "text": "The page you are looking for does not exist or has been moved."
+    },
+    "password": {
+      "enter_using_password": "Enter using password",
+      "password_label": "Password",
+      "enter": "Enter",
+      "follow_instagram": "Follow us on Instagram"
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "title": "Your {{ value }} gift card for {{ shop }}",
+      "subtext": "Your gift card",
+      "balance_label": "Balance",
+      "initial_value": "Initial value: {{ value }}",
+      "code_label": "Gift card code",
+      "disabled": "This gift card has been disabled.",
+      "expired_html": "Expired on {{ date }}",
+      "expires_html": "Expires on {{ date }}",
+      "how_to_use": "Enter this code at checkout to redeem your gift card.",
+      "qr_image_alt": "QR code: scan to redeem your gift card",
+      "shop_now": "Shop now",
+      "print": "Print",
+      "add_to_apple_wallet": "Add to Apple Wallet"
+    }
+  }
+}

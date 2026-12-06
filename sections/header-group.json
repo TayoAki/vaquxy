@@ -1,0 +1,62 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "header": {
+      "type": "header",
+      "blocks": {
+        "announcement-1": {
+          "type": "announcement",
+          "settings": {
+            "text": "Any 2 tees for $100"
+          }
+        },
+        "announcement-2": {
+          "type": "announcement",
+          "settings": {
+            "text": "Free shipping included"
+          }
+        },
+        "announcement-3": {
+          "type": "announcement",
+          "settings": {
+            "text": "Vaquxy F/W 26"
+          }
+        },
+        "announcement-4": {
+          "type": "announcement",
+          "settings": {
+            "text": "New drop — sweatsuits"
+          }
+        },
+        "announcement-5": {
+          "type": "announcement",
+          "settings": {
+            "text": "Worldwide shipping"
+          }
+        }
+      },
+      "block_order": [
+        "announcement-1",
+        "announcement-2",
+        "announcement-3",
+        "announcement-4",
+        "announcement-5"
+      ],
+      "settings": {
+        "show_banner": true,
+        "banner_pill": "2 for $100",
+        "banner_offer": "Any 2 tees + Free shipping",
+        "banner_note": "Offer expires soon",
+        "banner_link": "shopify://collections/2-for-100",
+        "show_marquee": true,
+        "menu": "main-menu",
+        "secondary_menu": "footer",
+        "show_country_selector": true
+      }
+    }
+  },
+  "order": [
+    "header"
+  ]
+}

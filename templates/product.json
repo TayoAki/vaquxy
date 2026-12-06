@@ -1,0 +1,117 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "vendor"
+        },
+        "title": {
+          "type": "title"
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "sale_label": "Sale price",
+            "show_savings": true,
+            "note": "",
+            "show_shipping_note": false,
+            "show_installments": true
+          }
+        },
+        "offer": {
+          "type": "offer",
+          "settings": {
+            "collection": "2-for-100",
+            "tag": "Limited offer",
+            "title": "2 TEES FOR $100",
+            "title_small": "+ free shipping",
+            "text": "Add any two tees from the <a href=\"/collections/2-for-100\">2 for $100 collection</a>.",
+            "show_countdown": true,
+            "footnote": ""
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true
+          }
+        },
+        "secure": {
+          "type": "secure",
+          "settings": {
+            "title": "Secure checkout",
+            "text": "Pay with your preferred method"
+          }
+        },
+        "delivery": {
+          "type": "delivery",
+          "settings": {
+            "text": "Ships in <strong>3–5 business days</strong> · US delivery 2–5 business days after processing"
+          }
+        },
+        "checklist": {
+          "type": "checklist",
+          "settings": {
+            "items": "Tracking emailed as soon as your order ships\nWorldwide shipping — international delivery in 1–2 weeks\nAll sales final — double-check your size before ordering\nWrong size or damaged item delivered? Contact us and we'll make it right"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "title": "Product details",
+            "open": true
+          }
+        },
+        "shipping": {
+          "type": "accordion",
+          "settings": {
+            "title": "Shipping",
+            "open": false,
+            "text": "<p>Please allow 3–5 business days for your order to process before it ships. Standard US shipping typically takes 2–5 business days after processing; international delivery may take 1–2 weeks. Tracking is emailed as soon as your order ships.</p><p>Customers are responsible for any import duties, customs fees or taxes charged by their country. See the full <a href=\"/policies/shipping-policy\">shipping policy</a>.</p>"
+          }
+        },
+        "returns": {
+          "type": "accordion",
+          "settings": {
+            "title": "Returns",
+            "open": false,
+            "text": "<p>All orders are final sale. We do not accept returns or refunds unless the wrong size was delivered. Please inspect your order when it arrives and contact us right away if an item is defective, damaged or not what you ordered, so we can evaluate the issue and make it right.</p><p>Orders shipped to the European Union can be cancelled or returned within 14 days. See the full <a href=\"/policies/refund-policy\">refund policy</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "price",
+        "offer",
+        "variant_picker",
+        "buy_buttons",
+        "secure",
+        "delivery",
+        "checklist",
+        "description",
+        "shipping",
+        "returns"
+      ],
+      "settings": {
+        "sale_badge_label": "Sale"
+      }
+    },
+    "related": {
+      "type": "related-products",
+      "settings": {
+        "title": "Complete The Fit",
+        "limit": 6
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related"
+  ]
+}

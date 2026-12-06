@@ -1,0 +1,79 @@
+{%- if section.blocks.size > 0 -%}
+  <section class="vq-trust vq-dark" aria-label="{{ 'sections.trust_bar.label' | t }}">
+    <div class="vq-trust__grid" style="--vq-trust-cols: {{ section.blocks.size }};">
+      {%- for block in section.blocks -%}
+        <div class="vq-trust__col" {{ block.shopify_attributes }}>
+          {%- if block.settings.icon != 'none' -%}
+            <span class="vq-trust__icon">{%- render 'icon', name: block.settings.icon -%}</span>
+          {%- endif -%}
+          {%- if block.settings.title != blank -%}
+            <h3 class="vq-trust__title">{{ block.settings.title | escape }}</h3>
+          {%- endif -%}
+          {%- if block.settings.subtitle != blank -%}
+            <p class="vq-trust__subtitle">{{ block.settings.subtitle | escape }}</p>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Trust bar",
+  "tag": "div",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "check", "label": "Check" },
+            { "value": "truck", "label": "Truck" },
+            { "value": "package", "label": "Package" },
+            { "value": "target", "label": "Target" },
+            { "value": "arrow", "label": "Arrow" },
+            { "value": "swap", "label": "Exchange" },
+            { "value": "globe", "label": "Globe" },
+            { "value": "lock", "label": "Lock" },
+            { "value": "tag", "label": "Tag" },
+            { "value": "star", "label": "Star" },
+            { "value": "heart", "label": "Heart" },
+            { "value": "mail", "label": "Mail" }
+          ],
+          "default": "check"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Free Shipping"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Text",
+          "default": "Included with any 2 tees for $100"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust bar",
+      "blocks": [
+        { "type": "item" },
+        { "type": "item" },
+        { "type": "item" },
+        { "type": "item" }
+      ]
+    }
+  ]
+}
+{% endschema %}

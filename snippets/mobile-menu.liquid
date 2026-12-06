@@ -1,0 +1,38 @@
+{%- comment -%}
+  Slide-in mobile navigation.
+  Params: menu (linklist), secondary_menu (linklist, optional), account_url, show_locale
+{%- endcomment -%}
+<div class="vq-backdrop" data-menu-backdrop></div>
+<div class="vq-mobile-menu" id="MobileMenu" data-menu role="dialog" aria-modal="true" aria-label="{{ 'sections.header.menu' | t }}">
+  <div class="vq-mobile-menu__head">
+    <button type="button" class="vq-mobile-menu__close" data-menu-close aria-label="{{ 'general.close' | t }}">&times;</button>
+  </div>
+  <ul class="vq-mobile-menu__links">
+    {%- for link in menu.links -%}
+      <li>
+        <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+        {%- if link.links != blank -%}
+          <ul class="vq-mobile-menu__sub">
+            {%- for child in link.links -%}
+              <li><a href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a></li>
+              {%- for grandchild in child.links -%}
+                <li><a href="{{ grandchild.url }}"{% if grandchild.current %} aria-current="page"{% endif %}>&ndash; {{ grandchild.title | escape }}</a></li>
+              {%- endfor -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+  <div class="vq-mobile-menu__footer">
+    {%- if show_locale -%}
+      {%- render 'country-selector', id: 'MobileLocale', up: true -%}
+    {%- endif -%}
+    {%- if shop.customer_accounts_enabled -%}
+      <a href="{{ account_url }}">{{ 'sections.header.account' | t }}</a>
+    {%- endif -%}
+    {%- for link in secondary_menu.links -%}
+      <a href="{{ link.url }}">{{ link.title | escape }}</a>
+    {%- endfor -%}
+  </div>
+</div>

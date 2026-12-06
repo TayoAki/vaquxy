@@ -1,0 +1,134 @@
+{%- layout none -%}
+{%- comment -%}
+  Standalone gift card page (sent to the recipient by email). It does not use the theme
+  layout, so it loads the design tokens and theme.css itself. The QR code is drawn by
+  Shopify's hosted qrcode.js.
+{%- endcomment -%}
+{%- liquid
+  assign gift_balance = gift_card.balance | money
+  assign gift_initial = gift_card.initial_value | money
+  assign gift_usable = true
+  if gift_card.enabled == false or gift_card.expired
+    assign gift_usable = false
+  endif
+-%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="{{ settings.color_text | default: '#0e0e0e' }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    <title>{{ 'gift_cards.issued.title' | t: value: gift_initial, shop: shop.name | strip_html }}</title>
+    <meta name="description" content="{{ 'gift_cards.issued.subtext' | t | escape }}">
+
+    {%- render 'css-variables' -%}
+    <link rel="stylesheet" href="{{ 'theme.css' | asset_url }}">
+
+    <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+
+    {{ content_for_header }}
+  </head>
+
+  <body class="template-gift-card">
+    <main class="vq-gift">
+      <header class="vq-gift__logo">
+        <a href="{{ routes.root_url }}">
+          {%- if settings.logo != blank -%}
+            {%- liquid
+              assign gift_logo_width = settings.logo_width | default: 100
+              assign gift_logo_ratio = settings.logo.aspect_ratio | default: 1
+            -%}
+            <img
+              src="{{ settings.logo | image_url: width: 440 }}"
+              alt="{{ settings.logo.alt | default: shop.name | escape }}"
+              width="{{ gift_logo_width }}"
+              height="{{ gift_logo_width | divided_by: gift_logo_ratio | round }}"
+            >
+          {%- else -%}
+            <span class="vq-gift__wordmark">{{ settings.wordmark | default: shop.name | escape }}</span>
+          {%- endif -%}
+        </a>
+      </header>
+
+      <h1 class="vq-h2">{{ 'gift_cards.issued.subtext' | t }}</h1>
+
+      <div class="vq-gift__card">
+        <p class="visually-hidden">{{ 'gift_cards.issued.balance_label' | t }}</p>
+        <p class="vq-gift__amount">{{ gift_balance }}</p>
+        {%- if gift_card.balance != gift_card.initial_value -%}
+          <p class="vq-gift__note">{{ 'gift_cards.issued.initial_value' | t: value: gift_initial }}</p>
+        {%- endif -%}
+
+        <p>
+          <span class="visually-hidden">{{ 'gift_cards.issued.code_label' | t }}</span>
+          <span class="vq-gift__code">{{ gift_card.code | format_code }}</span>
+        </p>
+
+        {%- if gift_card.enabled == false -%}
+          <p class="vq-gift__note">{{ 'gift_cards.issued.disabled' | t }}</p>
+        {%- elsif gift_card.expired -%}
+          {%- assign gift_expiry = gift_card.expires_on | time_tag: format: 'date' -%}
+          <p class="vq-gift__note">{{ 'gift_cards.issued.expired_html' | t: date: gift_expiry }}</p>
+        {%- elsif gift_card.expires_on -%}
+          {%- assign gift_expiry = gift_card.expires_on | time_tag: format: 'date' -%}
+          <p class="vq-gift__note">{{ 'gift_cards.issued.expires_html' | t: date: gift_expiry }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- if gift_usable -%}
+        <p class="vq-text">{{ 'gift_cards.issued.how_to_use' | t }}</p>
+        <div
+          class="vq-gift__qr"
+          data-gift-qr
+          data-identifier="{{ gift_card.qr_identifier }}"
+          data-alt="{{ 'gift_cards.issued.qr_image_alt' | t | escape }}"
+        ></div>
+      {%- endif -%}
+
+      <div class="vq-gift__actions">
+        <a class="vq-btn" href="{{ routes.root_url }}">{{ 'gift_cards.issued.shop_now' | t }}</a>
+        <button type="button" class="vq-btn vq-btn--outline" data-gift-print hidden>{{ 'gift_cards.issued.print' | t }}</button>
+        {%- if gift_usable and gift_card.pass_url -%}
+          <a href="{{ gift_card.pass_url }}">
+            <img
+              src="{{ 'gift-card/add-to-apple-wallet.svg' | shopify_asset_url }}"
+              alt="{{ 'gift_cards.issued.add_to_apple_wallet' | t | escape }}"
+              width="120"
+              height="40"
+              loading="lazy"
+            >
+          </a>
+        {%- endif -%}
+      </div>
+    </main>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        var qr = document.querySelector('[data-gift-qr]');
+        if (qr && typeof QRCode === 'function') {
+          new QRCode(qr, {
+            text: qr.getAttribute('data-identifier'),
+            width: 120,
+            height: 120,
+            imageAltText: qr.getAttribute('data-alt')
+          });
+        }
+
+        var printButton = document.querySelector('[data-gift-print]');
+        if (printButton) {
+          printButton.hidden = false;
+          printButton.addEventListener('click', function () {
+            window.print();
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

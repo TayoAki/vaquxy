@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "width": "wide",
+        "flush_bottom": true
+      }
+    },
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "width": "wide",
+        "heading": "Get in touch",
+        "text": "<p>We reply to every message as quickly as we can.</p>",
+        "email": "vaquxyhelp@gmail.com"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "form"
+  ]
+}

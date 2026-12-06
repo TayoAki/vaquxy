@@ -1,0 +1,33 @@
+{%- render 'breadcrumbs', current: page.title -%}
+
+<div class="vq-page{% if section.settings.width == 'narrow' %} vq-page--narrow{% endif %}{% if section.settings.flush_bottom %} vq-page--flush{% endif %}">
+  <h1 class="vq-page__title">{{ page.title | escape }}</h1>
+  {%- if page.content != blank -%}
+    <div class="vq-rte">{{ page.content }}</div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Page",
+  "settings": [
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Content width",
+      "options": [
+        { "value": "narrow", "label": "Narrow" },
+        { "value": "wide", "label": "Wide" }
+      ],
+      "default": "narrow"
+    },
+    {
+      "type": "checkbox",
+      "id": "flush_bottom",
+      "label": "Remove bottom spacing",
+      "info": "Turn on when another section, such as the contact form, follows directly.",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,45 @@
+{%- comment -%}
+  Responsive <img> with srcset.
+  Params:
+    image       (required) image object
+    sizes       sizes attribute (default 100vw)
+    max_width   largest width to request (default 2000)
+    class       optional class
+    alt         optional alt text override; pass decorative: true for alt=""
+    eager       load eagerly with high fetch priority (above-the-fold images)
+    focal       apply the image's focal point as object-position
+{%- endcomment -%}
+{%- liquid
+  assign ri_max = max_width | default: 2000
+  assign ri_widths = '240,360,540,720,900,1200,1600,2000,2400' | split: ','
+  assign ri_alt = alt | default: image.alt
+  if decorative
+    assign ri_alt = ''
+  endif
+  assign ri_w = image.width | default: ri_max
+  assign ri_h = image.height
+  if ri_h == blank
+    assign ri_h = ri_w
+    if image.aspect_ratio
+      assign ri_h = ri_w | divided_by: image.aspect_ratio | round
+    endif
+  endif
+-%}
+{%- capture ri_srcset -%}
+  {%- for w in ri_widths -%}
+    {%- assign w_num = w | plus: 0 -%}
+    {%- if w_num <= ri_max -%}{{ image | image_url: width: w_num }} {{ w_num }}w,{% endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+<img
+  {% if class != blank %}class="{{ class }}"{% endif %}
+  src="{{ image | image_url: width: ri_max }}"
+  srcset="{{ ri_srcset | strip | remove_last: ',' }}"
+  sizes="{{ sizes | default: '100vw' }}"
+  alt="{{ ri_alt | escape }}"
+  width="{{ ri_w }}"
+  height="{{ ri_h }}"
+  {% if eager %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
+  decoding="async"
+  {% if focal and image.presentation.focal_point %}style="object-position: {{ image.presentation.focal_point }};"{% endif %}
+>

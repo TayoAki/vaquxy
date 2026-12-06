@@ -1,0 +1,317 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Vaquxy",
+    "theme_version": "1.0.0",
+    "theme_author": "Vaquxy",
+    "theme_documentation_url": "https://www.vaquxy.com",
+    "theme_support_url": "https://www.vaquxy.com/pages/contact"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "min": 40,
+        "max": 220,
+        "step": 5,
+        "unit": "px",
+        "label": "Logo width",
+        "default": 100
+      },
+      {
+        "type": "image_picker",
+        "id": "footer_logo",
+        "label": "Footer logo",
+        "info": "Use a light version for the dark footer. Falls back to the main logo."
+      },
+      {
+        "type": "range",
+        "id": "footer_logo_width",
+        "min": 60,
+        "max": 260,
+        "step": 5,
+        "unit": "px",
+        "label": "Footer logo width",
+        "default": 120
+      },
+      {
+        "type": "text",
+        "id": "wordmark",
+        "label": "Wordmark",
+        "info": "Shown when no logo image is set.",
+        "default": "VAQUXY"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "Scaled down to 32 x 32px."
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Background",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "color_background_alt",
+        "label": "Alternate background",
+        "default": "#f7f7f7"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Text and dark sections",
+        "default": "#0e0e0e"
+      },
+      {
+        "type": "color",
+        "id": "color_text_body",
+        "label": "Body copy",
+        "default": "#444444"
+      },
+      {
+        "type": "color",
+        "id": "color_text_muted",
+        "label": "Muted text",
+        "default": "#888888"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "Borders",
+        "default": "#e2e2e2"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Accent",
+        "default": "#c8102e"
+      },
+      {
+        "type": "color",
+        "id": "color_accent_hover",
+        "label": "Accent hover",
+        "default": "#a00d24"
+      },
+      {
+        "type": "color",
+        "id": "color_sale",
+        "label": "Sale labels",
+        "default": "#b00020"
+      },
+      {
+        "type": "header",
+        "content": "Offer banner gradient"
+      },
+      {
+        "type": "color",
+        "id": "color_banner_start",
+        "label": "Gradient start",
+        "default": "#2c3f5e"
+      },
+      {
+        "type": "color",
+        "id": "color_banner_end",
+        "label": "Gradient end",
+        "default": "#0a1424"
+      },
+      {
+        "type": "header",
+        "content": "Footer"
+      },
+      {
+        "type": "color",
+        "id": "color_footer",
+        "label": "Footer background",
+        "default": "#0f1012"
+      }
+    ]
+  },
+  {
+    "name": "Promotion",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Every countdown in the theme (hero, deal promo, product offer card) counts down to this one deadline. Leave the date empty to hide all countdowns. Countdowns hide themselves once the deadline passes."
+      },
+      {
+        "type": "text",
+        "id": "sale_end_date",
+        "label": "Offer end date",
+        "info": "Format: YYYY-MM-DD, for example 2026-12-31"
+      },
+      {
+        "type": "text",
+        "id": "sale_end_time",
+        "label": "Offer end time",
+        "info": "24-hour format HH:MM",
+        "default": "23:59"
+      },
+      {
+        "type": "select",
+        "id": "sale_end_offset",
+        "label": "Time zone (UTC offset)",
+        "options": [
+          { "value": "-10:00", "label": "UTC-10 Hawaii" },
+          { "value": "-09:00", "label": "UTC-9 Alaska" },
+          { "value": "-08:00", "label": "UTC-8 Pacific" },
+          { "value": "-07:00", "label": "UTC-7 Mountain" },
+          { "value": "-06:00", "label": "UTC-6 Central" },
+          { "value": "-05:00", "label": "UTC-5 Eastern" },
+          { "value": "-04:00", "label": "UTC-4 Atlantic" },
+          { "value": "-03:00", "label": "UTC-3" },
+          { "value": "+00:00", "label": "UTC" },
+          { "value": "+01:00", "label": "UTC+1 Central Europe" },
+          { "value": "+02:00", "label": "UTC+2" },
+          { "value": "+03:00", "label": "UTC+3" },
+          { "value": "+04:00", "label": "UTC+4" },
+          { "value": "+05:30", "label": "UTC+5:30 India" },
+          { "value": "+08:00", "label": "UTC+8" },
+          { "value": "+09:00", "label": "UTC+9" },
+          { "value": "+10:00", "label": "UTC+10" },
+          { "value": "+12:00", "label": "UTC+12" }
+        ],
+        "default": "-05:00"
+      }
+    ]
+  },
+  {
+    "name": "Product cards",
+    "settings": [
+      {
+        "type": "select",
+        "id": "card_subtitle",
+        "label": "Line under the title",
+        "options": [
+          { "value": "vendor", "label": "Vendor" },
+          { "value": "type", "label": "Product type" },
+          { "value": "none", "label": "None" }
+        ],
+        "default": "vendor"
+      },
+      {
+        "type": "text",
+        "id": "card_sale_label",
+        "label": "Sale label",
+        "info": "Shown above the price on discounted products. Leave empty to hide.",
+        "default": "Sale price"
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_sale_badge",
+        "label": "Show sale badge and percentage",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "card_images",
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "label": "Images per card",
+        "info": "Shoppers can swipe through these on the card.",
+        "default": 4
+      },
+      {
+        "type": "select",
+        "id": "card_image_fit",
+        "label": "Image fit",
+        "options": [
+          { "value": "contain", "label": "Fit whole image" },
+          { "value": "cover", "label": "Fill the square" }
+        ],
+        "default": "contain"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_quick_shop",
+        "label": "Enable Quick Shop",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Wishlist",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_wishlist",
+        "label": "Enable wishlist",
+        "info": "Saved items are stored in the shopper's browser, not in their account.",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "After adding to cart",
+        "options": [
+          { "value": "drawer", "label": "Open cart drawer" },
+          { "value": "page", "label": "Go to cart page" }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_show_note",
+        "label": "Show order note on the cart page",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "cart_message",
+        "label": "Message above checkout",
+        "default": "Shipping and taxes calculated at checkout."
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram",
+        "info": "https://www.instagram.com/vaquxy/"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok",
+        "label": "TikTok"
+      },
+      {
+        "type": "text",
+        "id": "social_x",
+        "label": "X (Twitter)"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook",
+        "label": "Facebook"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube",
+        "label": "YouTube"
+      }
+    ]
+  }
+]

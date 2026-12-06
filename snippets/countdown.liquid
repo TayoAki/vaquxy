@@ -1,0 +1,48 @@
+{%- comment -%}
+  Countdown to the single deadline set in Theme settings > Promotion.
+  Renders nothing when no date is set or the deadline has passed (theme.js also hides it
+  client-side the moment it expires).
+
+  Params:
+    variant  'hero' (default) | 'promo' | 'offer'
+    label    optional text shown above the timer
+{%- endcomment -%}
+{%- liquid
+  assign cd_active = false
+  if settings.sale_end_date != blank
+    assign cd_time = settings.sale_end_time | default: '23:59'
+    assign cd_offset = settings.sale_end_offset | default: '+00:00'
+    assign cd_iso = settings.sale_end_date | strip | append: 'T' | append: cd_time | append: ':00' | append: cd_offset
+    assign cd_end = cd_iso | date: '%s' | plus: 0
+    assign cd_now = 'now' | date: '%s' | plus: 0
+    if cd_end > cd_now
+      assign cd_active = true
+    endif
+  endif
+-%}
+{%- if cd_active -%}
+  {%- assign cd_default_label = 'general.countdown.label' | t -%}
+  {%- if variant == 'offer' -%}
+    <div class="vq-offer__timer" data-countdown data-end="{{ cd_iso }}" role="timer" aria-label="{{ label | default: cd_default_label | escape }}">
+      <div class="vq-offer__unit"><b data-cd="d">00</b><span>{{ 'general.countdown.days' | t }}</span></div>
+      <div class="vq-offer__unit"><b data-cd="h">00</b><span>{{ 'general.countdown.hrs' | t }}</span></div>
+      <div class="vq-offer__unit"><b data-cd="m">00</b><span>{{ 'general.countdown.min' | t }}</span></div>
+      <div class="vq-offer__unit"><b data-cd="s">00</b><span>{{ 'general.countdown.sec' | t }}</span></div>
+    </div>
+  {%- else -%}
+    <div class="{% if variant == 'promo' %}vq-promo__countdown{% else %}vq-hero__countdown-wrap{% endif %}" data-countdown-wrap>
+      {%- if label != blank -%}
+        <div class="{% if variant == 'promo' %}vq-promo__ends{% else %}vq-hero__countdown-label{% endif %}">{{ label | escape }}</div>
+      {%- endif -%}
+      <div class="vq-countdown{% if variant == 'promo' %} vq-countdown--promo{% endif %}" data-countdown data-end="{{ cd_iso }}" role="timer" aria-label="{{ label | default: cd_default_label | escape }}">
+        <div class="vq-countdown__box"><span class="vq-countdown__num" data-cd="d">00</span><span class="vq-countdown__label">{{ 'general.countdown.days' | t }}</span></div>
+        <div class="vq-countdown__sep" aria-hidden="true">:</div>
+        <div class="vq-countdown__box"><span class="vq-countdown__num" data-cd="h">00</span><span class="vq-countdown__label">{% if variant == 'promo' %}{{ 'general.countdown.hours' | t }}{% else %}{{ 'general.countdown.hours' | t }}{% endif %}</span></div>
+        <div class="vq-countdown__sep" aria-hidden="true">:</div>
+        <div class="vq-countdown__box"><span class="vq-countdown__num" data-cd="m">00</span><span class="vq-countdown__label">{% if variant == 'promo' %}{{ 'general.countdown.min' | t }}{% else %}{{ 'general.countdown.minutes' | t }}{% endif %}</span></div>
+        <div class="vq-countdown__sep" aria-hidden="true">:</div>
+        <div class="vq-countdown__box"><span class="vq-countdown__num" data-cd="s">00</span><span class="vq-countdown__label">{% if variant == 'promo' %}{{ 'general.countdown.sec' | t }}{% else %}{{ 'general.countdown.seconds' | t }}{% endif %}</span></div>
+      </div>
+    </div>
+  {%- endif -%}
+{%- endif -%}

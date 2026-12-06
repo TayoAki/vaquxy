@@ -1,0 +1,7 @@
+# Files that are not part of the Shopify theme
+SITE_SPEC.md
+README.md
+.theme-check.yml
+dev/
+licenses/
+node_modules/

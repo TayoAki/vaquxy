@@ -1,0 +1,74 @@
+<section class="vq-cats">
+  {%- if section.settings.title != blank or section.settings.subtitle != blank -%}
+    <div class="vq-cats__header vq-fi">
+      {%- if section.settings.title != blank -%}
+        <h2 class="vq-cats__title">{{ section.settings.title | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subtitle != blank -%}
+        <p class="vq-cats__sub">{{ section.settings.subtitle | escape }}</p>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  <div class="vq-cats__grid vq-fi" style="--vq-cat-cols: {{ section.blocks.size | at_least: 2 | at_most: 4 }};">
+    {%- for block in section.blocks -%}
+      {%- render 'collection-card', collection: block.settings.collection, image: block.settings.image, title: block.settings.title, attributes: block.shopify_attributes -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection list",
+  "tag": "div",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Categories"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subheading",
+      "default": "Find your lane"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Label",
+          "info": "Leave empty to use the collection title."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Leave empty to use the collection image, or its first product image."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection list",
+      "blocks": [
+        { "type": "collection" },
+        { "type": "collection" },
+        { "type": "collection" }
+      ]
+    }
+  ]
+}
+{% endschema %}

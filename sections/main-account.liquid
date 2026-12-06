@@ -1,0 +1,72 @@
+<div class="vq-page">
+  <h1 class="vq-page__title">{{ 'customer.account.title' | t }}</h1>
+  <p class="vq-page__sub">
+    {%- if customer.name != blank -%}
+      {{ customer.name | escape }} &middot;
+    {% endif -%}
+    <a class="vq-text-link" href="{{ routes.account_logout_url }}">{{ 'customer.account.log_out' | t }}</a>
+  </p>
+
+  <div class="vq-split">
+    <section aria-labelledby="OrdersHeading-{{ section.id }}">
+      <h2 class="vq-h2" id="OrdersHeading-{{ section.id }}">{{ 'customer.orders.title' | t }}</h2>
+
+      {%- paginate customer.orders by 20 -%}
+        {%- if customer.orders.size > 0 -%}
+          <table class="vq-table vq-table--stack">
+            <caption class="visually-hidden">{{ 'customer.orders.title' | t }}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{{ 'customer.orders.order_number' | t }}</th>
+                <th scope="col">{{ 'customer.orders.date' | t }}</th>
+                <th scope="col">{{ 'customer.orders.payment_status' | t }}</th>
+                <th scope="col">{{ 'customer.orders.fulfillment_status' | t }}</th>
+                <th scope="col" class="is-num">{{ 'customer.orders.total' | t }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for order in customer.orders -%}
+                <tr>
+                  <td data-label="{{ 'customer.orders.order_number' | t }}">
+                    <a class="vq-text-link" href="{{ order.customer_url }}" aria-label="{{ 'customer.orders.view_order' | t: name: order.name }}">
+                      {{- order.name -}}
+                    </a>
+                  </td>
+                  <td data-label="{{ 'customer.orders.date' | t }}">{{ order.created_at | time_tag: format: 'date' }}</td>
+                  <td data-label="{{ 'customer.orders.payment_status' | t }}">{{ order.financial_status_label }}</td>
+                  <td data-label="{{ 'customer.orders.fulfillment_status' | t }}">{{ order.fulfillment_status_label }}</td>
+                  <td data-label="{{ 'customer.orders.total' | t }}" class="is-num">{{ order.total_price | money }}</td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+
+          {%- render 'pagination', paginate: paginate -%}
+        {%- else -%}
+          <div class="vq-stack">
+            <p class="vq-text">{{ 'customer.orders.none' | t }}</p>
+            <a class="vq-btn" href="{{ routes.all_products_collection_url }}">{{ 'general.continue_shopping' | t }}</a>
+          </div>
+        {%- endif -%}
+      {%- endpaginate -%}
+    </section>
+
+    <aside class="vq-box vq-stack" aria-labelledby="DetailsHeading-{{ section.id }}">
+      <h2 class="vq-h3" id="DetailsHeading-{{ section.id }}">{{ 'customer.account.details' | t }}</h2>
+      <p class="vq-text">{{ customer.email | escape }}</p>
+      {%- if customer.default_address -%}
+        <h3 class="vq-h3">{{ 'customer.account.default_address' | t }}</h3>
+        <div class="vq-text">{{ customer.default_address | format_address }}</div>
+      {%- endif -%}
+      <a class="vq-btn vq-btn--outline vq-btn--sm" href="{{ routes.account_addresses_url }}">
+        {{- 'customer.account.view_addresses' | t: count: customer.addresses_count -}}
+      </a>
+    </aside>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Account"
+}
+{% endschema %}

@@ -1,0 +1,54 @@
+<div class="vq-page vq-page--tiny vq-stack">
+  <header class="vq-page__center">
+    <h1 class="vq-page__title">{{ 'customer.activate_account.title' | t }}</h1>
+    <p class="vq-page__sub">{{ 'customer.activate_account.subtext' | t }}</p>
+  </header>
+
+  {%- form 'activate_customer_password' -%}
+    {%- if form.errors -%}
+      <div class="vq-form-msg vq-form-msg--error" id="ActivateErrors" role="alert" tabindex="-1" data-form-focus>
+        {{ form.errors | default_errors }}
+      </div>
+    {%- endif -%}
+    <div class="vq-field">
+      <label class="vq-label" for="ActivatePassword">{{ 'customer.activate_account.password' | t }}</label>
+      <input
+        class="vq-input"
+        type="password"
+        name="customer[password]"
+        id="ActivatePassword"
+        autocomplete="new-password"
+        required
+        {% if form.errors contains 'password' %}
+          aria-invalid="true"
+          aria-describedby="ActivateErrors"
+        {% endif %}
+      >
+    </div>
+    <div class="vq-field">
+      <label class="vq-label" for="ActivatePasswordConfirm">{{ 'customer.activate_account.password_confirm' | t }}</label>
+      <input
+        class="vq-input"
+        type="password"
+        name="customer[password_confirmation]"
+        id="ActivatePasswordConfirm"
+        autocomplete="new-password"
+        required
+        {% if form.errors contains 'password_confirmation' %}
+          aria-invalid="true"
+          aria-describedby="ActivateErrors"
+        {% endif %}
+      >
+    </div>
+    <div class="vq-stack">
+      <button type="submit" class="vq-btn vq-btn--full">{{ 'customer.activate_account.submit' | t }}</button>
+      <button type="submit" name="decline" class="vq-btn vq-btn--outline vq-btn--full" formnovalidate>{{ 'customer.activate_account.cancel' | t }}</button>
+    </div>
+  {%- endform -%}
+</div>
+
+{% schema %}
+{
+  "name": "Activate account"
+}
+{% endschema %}

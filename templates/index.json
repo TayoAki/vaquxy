@@ -1,0 +1,282 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "image": "shopify://shop_images/IMG_1673_2.heic",
+        "overlay": 60,
+        "height": "full",
+        "eyebrow": "Vaquxy · F/W 26",
+        "heading": "VAQUXY",
+        "heading_tag": "h1",
+        "offer": "2 TEES | $100 | FREE SHIPPING",
+        "subheading": "Mix any two tees from the 2 for $100 collection. Free shipping included.",
+        "button_label": "Shop Now →",
+        "button_link": "shopify://collections/2-for-100",
+        "show_countdown": true,
+        "countdown_label": "Offer ends in"
+      }
+    },
+    "trust": {
+      "type": "trust-bar",
+      "blocks": {
+        "shipping": {
+          "type": "item",
+          "settings": {
+            "icon": "check",
+            "title": "Free Shipping",
+            "subtitle": "Included with any 2 tees for $100"
+          }
+        },
+        "processing": {
+          "type": "item",
+          "settings": {
+            "icon": "target",
+            "title": "Ships In 3–5 Days",
+            "subtitle": "Orders processed in 3–5 business days"
+          }
+        },
+        "tracking": {
+          "type": "item",
+          "settings": {
+            "icon": "arrow",
+            "title": "Tracked Delivery",
+            "subtitle": "US delivery 2–5 business days after processing"
+          }
+        },
+        "worldwide": {
+          "type": "item",
+          "settings": {
+            "icon": "swap",
+            "title": "Worldwide Shipping",
+            "subtitle": "International delivery in 1–2 weeks"
+          }
+        }
+      },
+      "block_order": [
+        "shipping",
+        "processing",
+        "tracking",
+        "worldwide"
+      ]
+    },
+    "rail_deal": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "2-for-100",
+        "title": "2 FOR $100",
+        "badge": "Free Shipping",
+        "badge_style": "best",
+        "limit": 6,
+        "columns": 6,
+        "show_view_all": true,
+        "alt_background": false
+      }
+    },
+    "categories": {
+      "type": "collection-list",
+      "blocks": {
+        "hoodies": {
+          "type": "collection",
+          "settings": {
+            "collection": "hoodies",
+            "title": "Hoodies"
+          }
+        },
+        "sweatsuits": {
+          "type": "collection",
+          "settings": {
+            "collection": "sweatsuits",
+            "title": "Sweatsuits"
+          }
+        },
+        "pants": {
+          "type": "collection",
+          "settings": {
+            "collection": "bottoms-1",
+            "title": "Pants"
+          }
+        }
+      },
+      "block_order": [
+        "hoodies",
+        "sweatsuits",
+        "pants"
+      ],
+      "settings": {
+        "title": "Categories",
+        "subtitle": "Find your lane"
+      }
+    },
+    "rail_sweatsuits": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "sweatsuits",
+        "title": "Sweatsuits",
+        "badge": "F/W 26",
+        "badge_style": "sale",
+        "limit": 6,
+        "columns": 6,
+        "show_view_all": true,
+        "alt_background": false
+      }
+    },
+    "banner_drop": {
+      "type": "image-banner",
+      "settings": {
+        "image": "shopify://shop_images/DSC7578_under25MP.jpg",
+        "overlay": 60,
+        "style": "dark",
+        "height": 560,
+        "show_stripes": true,
+        "eyebrow": "New Drop",
+        "heading": "Complete The Fit.",
+        "subheading": "Zip-ups, sweatpants, full sets — built to be worn together",
+        "button_label": "Shop Sweatsuits",
+        "button_link": "shopify://collections/sweatsuits",
+        "new_tab": false
+      }
+    },
+    "rail_hoodies": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "hoodies",
+        "title": "Hoodies",
+        "badge": "New",
+        "badge_style": "new",
+        "limit": 6,
+        "columns": 6,
+        "show_view_all": true,
+        "alt_background": false
+      }
+    },
+    "banner_members": {
+      "type": "image-banner",
+      "settings": {
+        "overlay": 60,
+        "style": "dark",
+        "height": 560,
+        "show_stripes": true,
+        "eyebrow": "Members",
+        "heading": "Become A Member.",
+        "subheading": "Unlock VIP offers and early access",
+        "button_label": "Unlock VIP Offers",
+        "button_link": "https://vaquxy.pscrpt.io/9cRsWs",
+        "new_tab": true
+      }
+    },
+    "story": {
+      "type": "brand-story",
+      "blocks": {
+        "styles": {
+          "type": "stat",
+          "settings": {
+            "value": "40+",
+            "label": "Styles"
+          }
+        },
+        "sizes": {
+          "type": "stat",
+          "settings": {
+            "value": "S–2XL",
+            "label": "Sizes"
+          }
+        },
+        "drop": {
+          "type": "stat",
+          "settings": {
+            "value": "F/W 26",
+            "label": "Current drop"
+          }
+        }
+      },
+      "block_order": [
+        "styles",
+        "sizes",
+        "drop"
+      ],
+      "settings": {
+        "heading": "We Are",
+        "heading_accent": "VAQUXY",
+        "tagline": "Streetwear · Born From Pressure",
+        "text": "<p>Vaquxy is streetwear born from pressure — washed fabrics, heavy graphics and cuts made to be lived in.</p><p>Shop now and elevate your style with our exclusive streetwear collection. Limited stock available.</p>",
+        "flip": false
+      }
+    },
+    "deal": {
+      "type": "promo-deal",
+      "settings": {
+        "heading": "2 FOR $100",
+        "text": "Any 2 tees. Free shipping included.",
+        "button_label": "Shop the deal",
+        "collection": "2-for-100",
+        "product_count": 2,
+        "deal_price": 100,
+        "show_countdown": true,
+        "countdown_label": "Ends in"
+      }
+    },
+    "steps": {
+      "type": "steps",
+      "blocks": {
+        "pick": {
+          "type": "step",
+          "settings": {
+            "title": "Pick Your Two",
+            "text": "Choose any two tees from the 2 for $100 collection. Mix graphics and sizes."
+          }
+        },
+        "add": {
+          "type": "step",
+          "settings": {
+            "title": "Add To Bag",
+            "text": "Add both tees to your bag in the sizes you want."
+          }
+        },
+        "checkout": {
+          "type": "step",
+          "settings": {
+            "title": "Check Out",
+            "text": "Two tees for $100, with free shipping included."
+          }
+        }
+      },
+      "block_order": [
+        "pick",
+        "add",
+        "checkout"
+      ],
+      "settings": {
+        "eyebrow": "How it works",
+        "heading": "Two Tees.\nOne Price.",
+        "text": "Pick any two tees from the 2 for $100 collection. Free shipping is included.",
+        "note": "Offer terms and availability can change. See the collection page for current details.",
+        "background": "alt"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "eyebrow": "Join the list",
+        "heading": "Join The Family",
+        "text": "Discounts and early access. No spam.",
+        "button_label": "Subscribe",
+        "legal": "By subscribing you agree to our <a href=\"/policies/terms-of-service\">Terms of Service</a> and <a href=\"/policies/privacy-policy\">Privacy Policy</a>."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "trust",
+    "rail_deal",
+    "categories",
+    "rail_sweatsuits",
+    "banner_drop",
+    "rail_hoodies",
+    "banner_members",
+    "story",
+    "deal",
+    "steps",
+    "newsletter"
+  ]
+}

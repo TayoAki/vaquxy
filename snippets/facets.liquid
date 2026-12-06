@@ -1,0 +1,186 @@
+{%- comment -%}
+  Storefront filters (Shopify Search & Discovery) + optional category links.
+  Used twice per page: in the desktop sidebar and in the mobile bottom sheet.
+
+  Params:
+    results      collection or search object (provides .filters)
+    form_action  URL the form submits to
+    prefix       unique id prefix ('side' | 'sheet')
+    menu         optional linklist shown as a "Shop" group of links
+    sort_by      current sort value (kept when filters change)
+    terms        search terms (search page only)
+    show_filters render results.filters
+    show_apply   show a visible submit button (bottom sheet)
+{%- endcomment -%}
+{%- liquid
+  assign facet_active = 0
+  if show_filters
+    for filter in results.filters
+      assign facet_active = facet_active | plus: filter.active_values.size
+      if filter.type == 'price_range'
+        if filter.min_value.value != null or filter.max_value.value != null
+          assign facet_active = facet_active | plus: 1
+        endif
+      endif
+    endfor
+  endif
+  assign facet_clear_url = form_action
+  if terms != blank
+    assign facet_terms_encoded = terms | url_encode
+    assign facet_clear_url = form_action | append: '?q=' | append: facet_terms_encoded
+  endif
+-%}
+<form class="vq-facets" action="{{ form_action }}" method="get" data-facets>
+  {%- if terms != blank -%}
+    <input type="hidden" name="q" value="{{ terms | escape }}">
+  {%- endif -%}
+  {%- if sort_by != blank -%}
+    <input type="hidden" name="sort_by" value="{{ sort_by | escape }}">
+  {%- endif -%}
+
+  {%- if facet_active > 0 -%}
+    <a class="vq-filter-clear" href="{{ facet_clear_url }}">{{ 'collections.filters.clear_all' | t }}</a>
+  {%- endif -%}
+
+  {%- if menu.links.size > 0 -%}
+    <details class="vq-filter" open>
+      <summary class="vq-filter__header">
+        <span class="vq-filter__title">{{ 'collections.filters.shop' | t }}</span>
+        <span class="vq-filter__icon" aria-hidden="true"></span>
+      </summary>
+      <div class="vq-filter__body">
+        {%- for link in menu.links -%}
+          <a class="vq-filter__link" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+        {%- endfor -%}
+      </div>
+    </details>
+  {%- endif -%}
+
+  {%- if show_filters -%}
+    {%- for filter in results.filters -%}
+      {%- liquid
+        assign filter_index = forloop.index
+        assign filter_label_down = filter.label | downcase
+        assign filter_open = false
+        if filter_index <= 4 or filter.active_values.size > 0
+          assign filter_open = true
+        endif
+      -%}
+      <details class="vq-filter"{% if filter_open %} open{% endif %}>
+        <summary class="vq-filter__header">
+          <span class="vq-filter__title">{{ filter.label | escape }}</span>
+          <span class="vq-filter__icon" aria-hidden="true"></span>
+        </summary>
+        {%- case filter.type -%}
+          {%- when 'price_range' -%}
+            <div class="vq-price-inputs">
+              <label class="visually-hidden" for="{{ prefix }}-price-min">{{ 'collections.filters.from' | t }}</label>
+              <input
+                class="vq-price-input"
+                id="{{ prefix }}-price-min"
+                type="number"
+                name="{{ filter.min_value.param_name }}"
+                {% if filter.min_value.value != null %}value="{{ filter.min_value.value | divided_by: 100.0 }}"{% endif %}
+                min="0"
+                max="{{ filter.range_max | divided_by: 100.0 | ceil }}"
+                step="any"
+                placeholder="0"
+                inputmode="decimal"
+              >
+              <span class="vq-price-sep" aria-hidden="true">&ndash;</span>
+              <label class="visually-hidden" for="{{ prefix }}-price-max">{{ 'collections.filters.to' | t }}</label>
+              <input
+                class="vq-price-input"
+                id="{{ prefix }}-price-max"
+                type="number"
+                name="{{ filter.max_value.param_name }}"
+                {% if filter.max_value.value != null %}value="{{ filter.max_value.value | divided_by: 100.0 }}"{% endif %}
+                min="0"
+                max="{{ filter.range_max | divided_by: 100.0 | ceil }}"
+                step="any"
+                placeholder="{{ filter.range_max | divided_by: 100.0 | ceil }}"
+                inputmode="decimal"
+              >
+              <button type="submit" class="vq-price-apply">{{ 'collections.filters.apply' | t }}</button>
+            </div>
+
+          {%- when 'boolean' -%}
+            <div class="vq-filter__body">
+              <label class="vq-filter-opt{% if filter.true_value.count == 0 and filter.true_value.active == false %} is-disabled{% endif %}">
+                <input
+                  type="checkbox"
+                  name="{{ filter.param_name }}"
+                  value="{{ filter.true_value.value }}"
+                  {% if filter.true_value.active %}checked{% endif %}
+                  {% if filter.true_value.count == 0 and filter.true_value.active == false %}disabled{% endif %}
+                >
+                <span class="vq-filter-check"></span>
+                <span class="vq-filter-label">{{ filter.true_value.label | escape }}</span>
+                <span class="vq-filter-count">({{ filter.true_value.count }})</span>
+              </label>
+            </div>
+
+          {%- else -%}
+            {%- if filter.presentation == 'swatch' -%}
+              <div class="vq-swatch-list">
+                {%- for value in filter.values -%}
+                  <label class="vq-filter-opt{% if value.count == 0 and value.active == false %} is-disabled{% endif %}" title="{{ value.label | escape }}">
+                    <input
+                      type="checkbox"
+                      name="{{ value.param_name }}"
+                      value="{{ value.value | escape }}"
+                      {% if value.active %}checked{% endif %}
+                      {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                    >
+                    <span
+                      class="vq-swatch"
+                      style="{% if value.swatch.color %}background-color: {{ value.swatch.color }};{% endif %}{% if value.swatch.image %} background-image: url({{ value.swatch.image | image_url: width: 48 }});{% endif %}"
+                    ></span>
+                    <span class="visually-hidden">{{ value.label | escape }}</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+            {%- elsif filter_label_down contains 'size' -%}
+              <div class="vq-size-list">
+                {%- for value in filter.values -%}
+                  <label class="vq-size-chip{% if value.count == 0 and value.active == false %} is-disabled{% endif %}">
+                    <input
+                      type="checkbox"
+                      name="{{ value.param_name }}"
+                      value="{{ value.value | escape }}"
+                      {% if value.active %}checked{% endif %}
+                      {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                    >
+                    <span>{{ value.label | escape }}</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+            {%- else -%}
+              <div class="vq-filter__body">
+                {%- for value in filter.values -%}
+                  <label class="vq-filter-opt{% if value.count == 0 and value.active == false %} is-disabled{% endif %}">
+                    <input
+                      type="checkbox"
+                      name="{{ value.param_name }}"
+                      value="{{ value.value | escape }}"
+                      {% if value.active %}checked{% endif %}
+                      {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                    >
+                    <span class="vq-filter-check"></span>
+                    <span class="vq-filter-label">{{ value.label | escape }}</span>
+                    <span class="vq-filter-count">({{ value.count }})</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+        {%- endcase -%}
+      </details>
+    {%- endfor -%}
+
+    {%- if show_apply -%}
+      <button type="submit" class="vq-btn vq-sheet__apply">{{ 'collections.filters.apply_filters' | t }}</button>
+    {%- else -%}
+      <noscript><button type="submit" class="vq-btn vq-btn--sm vq-btn--full">{{ 'collections.filters.apply_filters' | t }}</button></noscript>
+    {%- endif -%}
+  {%- endif -%}
+</form>

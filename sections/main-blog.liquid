@@ -1,0 +1,74 @@
+{%- render 'breadcrumbs', current: blog.title -%}
+
+{%- paginate blog.articles by 12 -%}
+  <div class="vq-page">
+    <h1 class="vq-page__title">{{ blog.title | escape }}</h1>
+
+    {%- if blog.articles.size > 0 -%}
+      <div class="vq-blog-grid">
+        {%- for article in blog.articles -%}
+          <a class="vq-post" href="{{ article.url }}">
+            <div class="vq-post__img">
+              {%- if article.image -%}
+                {%- assign post_ratio = article.image.aspect_ratio | default: 1.5 -%}
+                <img
+                  src="{{ article.image | image_url: width: 800 }}"
+                  srcset="{{ article.image | image_url: width: 400 }} 400w, {{ article.image | image_url: width: 800 }} 800w, {{ article.image | image_url: width: 1200 }} 1200w"
+                  sizes="(min-width: 900px) 33vw, (min-width: 600px) 50vw, 100vw"
+                  alt=""
+                  width="800"
+                  height="{{ 800 | divided_by: post_ratio | round }}"
+                  loading="lazy"
+                  decoding="async"
+                >
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag: 'vq-placeholder' }}
+              {%- endif -%}
+            </div>
+            <div class="vq-post__body">
+              {%- if section.settings.show_date -%}
+                <p class="vq-post__meta">{{ article.published_at | time_tag: format: 'date' }}</p>
+              {%- endif -%}
+              <h2 class="vq-post__title">{{ article.title | escape }}</h2>
+              {%- if section.settings.show_excerpt -%}
+                {%- assign post_excerpt = article.excerpt_or_content | strip_html | strip | truncatewords: 24 -%}
+                {%- if post_excerpt != blank -%}
+                  <p class="vq-post__excerpt">{{ post_excerpt }}</p>
+                {%- endif -%}
+              {%- endif -%}
+            </div>
+          </a>
+        {%- endfor -%}
+      </div>
+
+      {%- render 'pagination', paginate: paginate -%}
+    {%- else -%}
+      <div class="vq-empty">
+        <h2 class="vq-empty__heading">{{ 'blogs.blog.empty_heading' | t }}</h2>
+        <p class="vq-empty__text">
+          <a href="{{ routes.all_products_collection_url }}">{{ 'general.continue_shopping' | t }}</a>
+        </p>
+      </div>
+    {%- endif -%}
+  </div>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Blog posts",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "Show excerpt",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

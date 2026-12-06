@@ -1,0 +1,57 @@
+{%- comment -%}
+  Cart drawer. Always rendered from layout/theme.liquid; theme.js re-renders it through the
+  Section Rendering API after every cart change. Opens from the header cart icon when
+  Theme settings > Cart is set to "drawer"; otherwise the icon links to the cart page.
+{%- endcomment -%}
+<div class="vq-drawer" id="CartDrawer" data-cart-drawer role="dialog" aria-modal="true" aria-labelledby="CartDrawerTitle">
+  <div class="vq-drawer__overlay" data-drawer-close></div>
+  <div class="vq-drawer__panel" data-cart-panel data-count="{{ cart.item_count }}">
+    <div class="vq-drawer__header">
+      <h2 class="vq-drawer__title" id="CartDrawerTitle">{{ 'cart.drawer_title' | t }} ({{ cart.item_count }})</h2>
+      <button type="button" class="vq-drawer__close" data-drawer-close aria-label="{{ 'general.close' | t }}">&times;</button>
+    </div>
+    {%- if cart.item_count == 0 -%}
+      <div class="vq-drawer__body">
+        <div class="vq-drawer__empty">
+          <p>{{ 'cart.empty' | t }}</p>
+          <a class="vq-btn vq-btn--sm" href="{{ routes.all_products_collection_url }}">{{ 'general.continue_shopping' | t }}</a>
+        </div>
+      </div>
+    {%- else -%}
+      <form class="vq-drawer__form" action="{{ routes.cart_url }}" method="post" novalidate>
+        <div class="vq-drawer__body" data-cart-lines>
+          {%- for item in cart.items -%}
+            {%- render 'cart-line', item: item, line: forloop.index -%}
+          {%- endfor -%}
+        </div>
+        <div class="vq-drawer__footer">
+          <p class="vq-form-msg vq-form-msg--error" data-cart-error role="alert" hidden></p>
+          {%- for discount in cart.cart_level_discount_applications -%}
+            <div class="vq-totals__discount">
+              <span>{{ discount.title | escape }}</span>
+              <span>&minus;{{ discount.total_allocated_amount | money }}</span>
+            </div>
+          {%- endfor -%}
+          <div class="vq-totals">
+            <span>{{ 'cart.subtotal' | t }}</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+          {%- if settings.cart_message != blank -%}
+            <p class="vq-totals__note">{{ settings.cart_message | escape }}</p>
+          {%- endif -%}
+          <div class="vq-drawer__actions">
+            <button type="submit" name="checkout" class="vq-btn vq-btn--full">{{ 'cart.checkout' | t }}</button>
+            <a class="vq-btn vq-btn--outline vq-btn--full" href="{{ routes.cart_url }}">{{ 'cart.view_cart' | t }}</a>
+          </div>
+        </div>
+      </form>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,83 @@
+<div class="vq-page vq-page--tiny vq-stack">
+  <header class="vq-page__center">
+    <h1 class="vq-page__title">{{ 'customer.register.title' | t }}</h1>
+  </header>
+
+  {%- form 'create_customer' -%}
+    {%- if form.errors -%}
+      <div class="vq-form-msg vq-form-msg--error" id="RegisterErrors" role="alert" tabindex="-1" data-form-focus>
+        {{ form.errors | default_errors }}
+      </div>
+    {%- endif -%}
+    <div class="vq-cols-2">
+      <div class="vq-field">
+        <label class="vq-label" for="RegisterFirstName">{{ 'customer.register.first_name' | t }}</label>
+        <input
+          class="vq-input"
+          type="text"
+          name="customer[first_name]"
+          id="RegisterFirstName"
+          value="{{ form.first_name | escape }}"
+          autocomplete="given-name"
+        >
+      </div>
+      <div class="vq-field">
+        <label class="vq-label" for="RegisterLastName">{{ 'customer.register.last_name' | t }}</label>
+        <input
+          class="vq-input"
+          type="text"
+          name="customer[last_name]"
+          id="RegisterLastName"
+          value="{{ form.last_name | escape }}"
+          autocomplete="family-name"
+        >
+      </div>
+    </div>
+    <div class="vq-field">
+      <label class="vq-label" for="RegisterEmail">{{ 'customer.register.email' | t }}</label>
+      <input
+        class="vq-input"
+        type="email"
+        name="customer[email]"
+        id="RegisterEmail"
+        value="{{ form.email | escape }}"
+        autocomplete="email"
+        autocapitalize="off"
+        autocorrect="off"
+        spellcheck="false"
+        required
+        {% if form.errors contains 'email' %}
+          aria-invalid="true"
+          aria-describedby="RegisterErrors"
+        {% endif %}
+      >
+    </div>
+    <div class="vq-field">
+      <label class="vq-label" for="RegisterPassword">{{ 'customer.register.password' | t }}</label>
+      <input
+        class="vq-input"
+        type="password"
+        name="customer[password]"
+        id="RegisterPassword"
+        autocomplete="new-password"
+        required
+        {% if form.errors contains 'password' %}
+          aria-invalid="true"
+          aria-describedby="RegisterErrors"
+        {% endif %}
+      >
+    </div>
+    <button type="submit" class="vq-btn vq-btn--full">{{ 'customer.register.submit' | t }}</button>
+  {%- endform -%}
+
+  <p class="vq-text vq-page__center">
+    {{ 'customer.register.have_account' | t }}
+    <a class="vq-text-link" href="{{ routes.account_login_url }}">{{ 'customer.register.sign_in' | t }}</a>
+  </p>
+</div>
+
+{% schema %}
+{
+  "name": "Register"
+}
+{% endschema %}

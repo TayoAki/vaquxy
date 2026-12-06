@@ -1,0 +1,109 @@
+{%- liquid
+  assign sort_by = search.sort_by | default: search.default_sort_by
+  assign has_filters = false
+  if section.settings.enable_filters and search.performed and search.filters.size > 0
+    assign has_filters = true
+  endif
+-%}
+<div data-collection data-section-id="{{ section.id }}">
+  <div class="vq-page-header">
+    <div>
+      <h1 class="vq-page-header__title">
+        {%- if search.performed -%}
+          {{ 'search.results_title' | t }}
+        {%- else -%}
+          {{ 'search.title' | t }}
+        {%- endif -%}
+      </h1>
+      {%- if search.performed -%}
+        <p class="vq-page-header__count" role="status">{{ 'search.results_count' | t: count: search.results_count, terms: search.terms }}</p>
+      {%- endif -%}
+    </div>
+    {%- if search.performed and search.results_count > 0 and section.settings.enable_sorting -%}
+      <div class="vq-page-header__right">
+        <label class="visually-hidden" for="SortBy-{{ section.id }}">{{ 'collections.sort.title' | t }}</label>
+        <select class="vq-sort" id="SortBy-{{ section.id }}" data-sort>
+          {%- for option in search.sort_options -%}
+            <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+          {%- endfor -%}
+        </select>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="vq-page" style="padding-bottom: 0;">
+    <form class="vq-row" action="{{ routes.search_url }}" method="get" role="search" style="max-width: 640px;">
+      <label class="visually-hidden" for="SearchPageInput">{{ 'search.placeholder' | t }}</label>
+      <input class="vq-input" id="SearchPageInput" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}" style="flex: 1; width: auto;">
+      <input type="hidden" name="options[prefix]" value="last">
+      <button class="vq-btn" type="submit">{{ 'search.submit' | t }}</button>
+    </form>
+  </div>
+
+  {%- if search.performed -%}
+    {%- paginate search.results by 24 -%}
+      <div class="vq-catalog{% unless has_filters %} vq-catalog--full{% endunless %}">
+        {%- if has_filters -%}
+          <aside class="vq-sidebar" aria-label="{{ 'collections.filters.title' | t }}">
+            {%- render 'facets', results: search, form_action: routes.search_url, prefix: 'side', sort_by: sort_by, terms: search.terms, show_filters: true -%}
+          </aside>
+        {%- endif -%}
+        <div class="vq-catalog__main">
+          {%- if search.results_count == 0 -%}
+            <div class="vq-empty">
+              <h2 class="vq-empty__heading">{{ 'collections.no_products' | t }}</h2>
+              <p class="vq-empty__text">{{ 'search.no_results' | t: terms: search.terms }}</p>
+            </div>
+          {%- else -%}
+            <div class="vq-grid" data-grid style="--vq-grid-cols: {% if has_filters %}4{% else %}5{% endif %};">
+              {%- for item in search.results -%}
+                {%- case item.object_type -%}
+                  {%- when 'product' -%}
+                    {%- render 'product-card', product: item -%}
+                  {%- else -%}
+                    <a class="vq-post" href="{{ item.url }}">
+                      <div class="vq-post__body">
+                        <p class="vq-post__meta">
+                          {%- if item.object_type == 'article' -%}
+                            {{ 'search.article' | t }}
+                          {%- else -%}
+                            {{ 'search.page' | t }}
+                          {%- endif -%}
+                        </p>
+                        <h2 class="vq-post__title">{{ item.title | escape }}</h2>
+                        <p class="vq-post__excerpt">{{ item.content | strip_html | truncatewords: 24 }}</p>
+                      </div>
+                    </a>
+                {%- endcase -%}
+              {%- endfor -%}
+            </div>
+            {%- render 'pagination', paginate: paginate -%}
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endpaginate -%}
+  {%- else -%}
+    <div class="vq-catalog vq-catalog--full" style="min-height: 30vh;"></div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Search results",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "Enable sorting",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filters",
+      "label": "Enable filters",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

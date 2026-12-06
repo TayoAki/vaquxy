@@ -1,0 +1,60 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "shop": {
+          "type": "menu",
+          "settings": {
+            "title": "Shop",
+            "menu": "main-menu"
+          }
+        },
+        "policies": {
+          "type": "policies",
+          "settings": {
+            "title": "Policies"
+          }
+        },
+        "contact": {
+          "type": "contact",
+          "settings": {
+            "title": "Contact Us",
+            "email": "vaquxyhelp@gmail.com",
+            "link_label": "Contact form",
+            "link": "shopify://pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "policies",
+        "contact"
+      ],
+      "settings": {
+        "show_logo": true,
+        "description": "Shop now and elevate your style with our exclusive streetwear collection. Limited stock available.",
+        "email": "vaquxyhelp@gmail.com",
+        "show_country_selector": true,
+        "show_payments": true,
+        "show_powered_by": false
+      }
+    },
+    "offer-bar": {
+      "type": "mobile-offer-bar",
+      "settings": {
+        "title": "2 FOR $100",
+        "subtitle": "Free shipping included",
+        "button_label": "Shop",
+        "button_link": "shopify://collections/2-for-100",
+        "visibility": "all"
+      }
+    }
+  },
+  "order": [
+    "footer",
+    "offer-bar"
+  ]
+}

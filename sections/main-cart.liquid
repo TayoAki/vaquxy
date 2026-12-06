@@ -1,0 +1,70 @@
+<div class="vq-cart" data-cart-page data-section-id="{{ section.id }}">
+  <h1 class="vq-page__title">{{ 'cart.title' | t }}</h1>
+
+  {%- if cart.item_count == 0 -%}
+    <div class="vq-empty">
+      <h2 class="vq-empty__heading">{{ 'cart.empty' | t }}</h2>
+      <p class="vq-empty__text">{{ 'cart.empty_text' | t }}</p>
+      <p style="margin-top: 24px;"><a class="vq-btn" href="{{ routes.all_products_collection_url }}">{{ 'general.continue_shopping' | t }}</a></p>
+    </div>
+  {%- else -%}
+    <form class="vq-cart__layout" action="{{ routes.cart_url }}" method="post" novalidate>
+      <div class="vq-cart__items" data-cart-lines>
+        {%- for item in cart.items -%}
+          {%- render 'cart-line', item: item, line: forloop.index -%}
+        {%- endfor -%}
+      </div>
+
+      <div class="vq-cart__summary">
+        <h2 class="vq-cart__summary-title">{{ 'cart.summary' | t }}</h2>
+        <p class="vq-form-msg vq-form-msg--error" data-cart-error role="alert" hidden></p>
+        {%- for discount in cart.cart_level_discount_applications -%}
+          <div class="vq-totals__discount">
+            <span>{{ discount.title | escape }}</span>
+            <span>&minus;{{ discount.total_allocated_amount | money }}</span>
+          </div>
+        {%- endfor -%}
+        <div class="vq-totals">
+          <span>{{ 'cart.subtotal' | t }}</span>
+          <span>{{ cart.total_price | money }}</span>
+        </div>
+        {%- if settings.cart_message != blank -%}
+          <p class="vq-totals__note">{{ settings.cart_message | escape }}</p>
+        {%- endif -%}
+
+        {%- if settings.cart_show_note -%}
+          <div class="vq-cart__note">
+            <label class="vq-label" for="CartNote">{{ 'cart.note' | t }}</label>
+            <textarea class="vq-textarea" id="CartNote" name="note" style="margin-top: 6px;">{{ cart.note | escape }}</textarea>
+          </div>
+        {%- endif -%}
+
+        <noscript>
+          <button type="submit" name="update" class="vq-btn vq-btn--outline vq-btn--full">{{ 'cart.update' | t }}</button>
+        </noscript>
+        <button type="submit" name="checkout" class="vq-btn vq-btn--full">{{ 'cart.checkout' | t }}</button>
+        {%- if additional_checkout_buttons and section.settings.show_dynamic_checkout -%}
+          <div class="vq-cart__dynamic">{{ content_for_additional_checkout_buttons }}</div>
+        {%- endif -%}
+        <p style="margin-top: 16px; text-align: center;">
+          <a class="vq-text-link" href="{{ routes.all_products_collection_url }}">{{ 'general.continue_shopping' | t }}</a>
+        </p>
+      </div>
+    </form>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Cart",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_dynamic_checkout",
+      "label": "Show express checkout buttons",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

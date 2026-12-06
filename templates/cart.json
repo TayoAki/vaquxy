@@ -1,0 +1,27 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "settings": {
+        "show_dynamic_checkout": true
+      }
+    },
+    "rail": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "2-for-100",
+        "title": "2 FOR $100",
+        "badge": "Free Shipping",
+        "badge_style": "best",
+        "limit": 6,
+        "columns": 6,
+        "show_view_all": true,
+        "alt_background": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rail"
+  ]
+}

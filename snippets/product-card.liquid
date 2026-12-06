@@ -1,0 +1,137 @@
+{%- comment -%}
+  Product card: swipeable image strip, sale badges, wishlist heart, Quick Shop.
+
+  Params:
+    product   (required) product object
+    eager     load the first image eagerly (above-the-fold rails)
+    sizes     img sizes attribute
+{%- endcomment -%}
+{%- liquid
+  assign card_on_sale = false
+  assign card_pct = 0
+  if product.compare_at_price > product.price
+    assign card_on_sale = true
+    assign card_pct = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round
+  endif
+  assign card_max = settings.card_images | default: 4
+  assign card_count = product.images.size | at_most: card_max
+  assign card_sizes = sizes | default: '(min-width: 1200px) 230px, (min-width: 900px) 31vw, 46vw'
+  assign card_show_badges = false
+  if settings.card_show_sale_badge and card_on_sale
+    assign card_show_badges = true
+  endif
+-%}
+<article class="vq-card{% unless product.available %} vq-card--oos{% endunless %}{% if settings.enable_quick_shop %} vq-card--quick{% endif %}" data-card>
+  <div class="vq-card__media">
+    <a class="vq-card__link" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+      <div class="vq-card__strip" data-card-strip>
+        {%- if card_count > 0 -%}
+          {%- for image in product.images limit: card_max -%}
+            <div class="vq-card__slide">
+              {%- if forloop.first -%}
+                <img
+                  src="{{ image | image_url: width: 600 }}"
+                  srcset="{{ image | image_url: width: 300 }} 300w, {{ image | image_url: width: 450 }} 450w, {{ image | image_url: width: 600 }} 600w, {{ image | image_url: width: 900 }} 900w"
+                  sizes="{{ card_sizes }}"
+                  alt="{{ image.alt | default: product.title | escape }}"
+                  width="{{ image.width | default: 600 }}"
+                  height="{{ image.height | default: 600 }}"
+                  loading="{% if eager %}eager{% else %}lazy{% endif %}"
+                  decoding="async"
+                >
+              {%- else -%}
+                <img
+                  src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                  data-src="{{ image | image_url: width: 600 }}"
+                  data-srcset="{{ image | image_url: width: 300 }} 300w, {{ image | image_url: width: 450 }} 450w, {{ image | image_url: width: 600 }} 600w, {{ image | image_url: width: 900 }} 900w"
+                  sizes="{{ card_sizes }}"
+                  alt=""
+                  width="{{ image.width | default: 600 }}"
+                  height="{{ image.height | default: 600 }}"
+                  decoding="async"
+                >
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          <div class="vq-card__slide">{{ 'product-1' | placeholder_svg_tag: 'vq-placeholder' }}</div>
+        {%- endif -%}
+      </div>
+      {%- if card_count > 1 -%}
+        <div class="vq-card__dots" aria-hidden="true">
+          {%- for i in (1..card_count) -%}
+            <span class="vq-card__dot{% if forloop.first %} is-active{% endif %}"></span>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </a>
+
+    {%- if card_count > 1 -%}
+      <button type="button" class="vq-card__arrow vq-card__arrow--prev" data-card-prev aria-label="{{ 'products.card.previous_photo' | t }}" tabindex="-1">
+        {%- render 'icon', name: 'chevron-left' -%}
+      </button>
+      <button type="button" class="vq-card__arrow vq-card__arrow--next" data-card-next aria-label="{{ 'products.card.next_photo' | t }}" tabindex="-1">
+        {%- render 'icon', name: 'chevron-right' -%}
+      </button>
+    {%- endif -%}
+
+    {%- if product.available == false -%}
+      <span class="vq-card__badge vq-card__badge--oos">{{ 'products.product.sold_out' | t }}</span>
+    {%- elsif card_show_badges -%}
+      <span class="vq-card__badge">{{ 'products.product.on_sale' | t }}</span>
+    {%- endif -%}
+    {%- if card_show_badges and card_pct > 0 -%}
+      <span class="vq-card__pct">-{{ card_pct }}%</span>
+    {%- endif -%}
+
+    {%- if settings.enable_wishlist -%}
+      <button
+        type="button"
+        class="vq-card__wish{% unless card_show_badges %} vq-card__wish--top{% endunless %}"
+        data-wishlist-toggle
+        data-handle="{{ product.handle }}"
+        aria-pressed="false"
+        aria-label="{{ 'wishlist.toggle' | t: title: product.title | escape }}"
+      >
+        {%- render 'icon', name: 'heart' -%}
+      </button>
+    {%- endif -%}
+
+    {%- if settings.enable_quick_shop and product.available -%}
+      <div class="vq-card__overlay">
+        <button type="button" class="vq-card__quick" data-quick-shop data-handle="{{ product.handle }}" aria-haspopup="dialog">
+          {{ 'products.card.quick_shop' | t }}<span class="visually-hidden"> — {{ product.title | escape }}</span>
+        </button>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="vq-card__info">
+    <h3 class="vq-card__name"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+    {%- liquid
+      assign card_sub = ''
+      if settings.card_subtitle == 'vendor'
+        assign card_sub = product.vendor
+      elsif settings.card_subtitle == 'type'
+        assign card_sub = product.type
+      endif
+    -%}
+    {%- if card_sub != blank -%}
+      <div class="vq-card__cat">{{ card_sub | escape }}</div>
+    {%- endif -%}
+    {%- if card_on_sale and settings.card_sale_label != blank -%}
+      <div class="vq-card__label">{{ settings.card_sale_label | escape }}</div>
+    {%- endif -%}
+    <div class="vq-card__price">
+      {%- if card_on_sale -%}
+        <s><span class="visually-hidden">{{ 'products.product.price.regular_price' | t }} </span>{{ product.compare_at_price | money }}</s>
+        <span class="is-sale"><span class="visually-hidden">{{ 'products.product.price.sale_price' | t }} </span>{{ product.price | money }}</span>
+      {%- else -%}
+        {%- if product.price_varies -%}
+          <span class="vq-price__from">{{ 'products.product.price.from' | t }}</span>
+        {%- endif -%}
+        {{ product.price | money }}
+      {%- endif -%}
+    </div>
+  </div>
+</article>

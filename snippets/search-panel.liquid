@@ -1,0 +1,33 @@
+{%- comment -%}
+  Search overlay. Results are filled in by theme.js from the predictive-search section
+  (Shopify Predictive Search API). Without JavaScript the search icon is not shown as a
+  dialog trigger and the form simply submits to the search page.
+{%- endcomment -%}
+<div class="vq-search" id="SearchPanel" data-search role="dialog" aria-modal="true" aria-label="{{ 'search.title' | t }}">
+  <div class="vq-search__overlay" data-search-close></div>
+  <div class="vq-search__content">
+    <div class="vq-search__card">
+      <form class="vq-search__form" action="{{ routes.search_url }}" method="get" role="search">
+        <label class="visually-hidden" for="SearchPanelInput">{{ 'search.placeholder' | t }}</label>
+        <input
+          class="vq-search__input"
+          id="SearchPanelInput"
+          type="search"
+          name="q"
+          placeholder="{{ 'search.placeholder' | t }}"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          data-search-input
+        >
+        <input type="hidden" name="options[prefix]" value="last">
+        <button class="vq-search__submit" type="submit" aria-label="{{ 'search.submit' | t }}">
+          {%- render 'icon', name: 'search' -%}
+        </button>
+        <button class="vq-search__close" type="button" data-search-close aria-label="{{ 'general.close' | t }}">&times;</button>
+      </form>
+      <div class="vq-search__status" data-search-status role="status" aria-live="polite" hidden></div>
+      <div class="vq-search__results" data-search-results></div>
+    </div>
+  </div>
+</div>

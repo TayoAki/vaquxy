@@ -1,0 +1,23 @@
+{%- comment -%}
+  Quick Shop modal shell. theme.js loads /products/<handle>.js and builds the gallery,
+  option buttons and add-to-cart button inside [data-quick-body].
+{%- endcomment -%}
+<div class="vq-quick" id="QuickShop" data-quick role="dialog" aria-modal="true" aria-label="{{ 'products.card.quick_shop' | t }}">
+  <div class="vq-quick__bd" data-quick-close></div>
+  <div class="vq-quick__panel">
+    <button type="button" class="vq-quick__close" data-quick-close aria-label="{{ 'general.close' | t }}">&times;</button>
+    <div class="vq-quick__media">
+      <div class="vq-quick__slides" data-quick-slides></div>
+      <button type="button" class="vq-quick__nav vq-quick__nav--prev" data-quick-prev aria-label="{{ 'products.card.previous_photo' | t }}" hidden>
+        {%- render 'icon', name: 'chevron-left' -%}
+      </button>
+      <button type="button" class="vq-quick__nav vq-quick__nav--next" data-quick-next aria-label="{{ 'products.card.next_photo' | t }}" hidden>
+        {%- render 'icon', name: 'chevron-right' -%}
+      </button>
+      <div class="vq-quick__dots" data-quick-dots></div>
+    </div>
+    <div class="vq-quick__body" data-quick-body>
+      <div class="vq-quick__loading">{{ 'general.loading' | t }}</div>
+    </div>
+  </div>
+</div>

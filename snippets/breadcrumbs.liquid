@@ -1,0 +1,15 @@
+{%- comment -%}
+  Breadcrumb bar.
+  Params: parent_title, parent_url (optional middle crumb), current (title of this page)
+{%- endcomment -%}
+<nav class="vq-breadcrumb" aria-label="{{ 'general.breadcrumbs.label' | t }}">
+  <a href="{{ routes.root_url }}">{{ 'general.breadcrumbs.home' | t }}</a>
+  {%- if parent_title != blank -%}
+    <span class="vq-breadcrumb__sep" aria-hidden="true">&rarr;</span>
+    <a href="{{ parent_url }}">{{ parent_title | escape }}</a>
+  {%- endif -%}
+  {%- if current != blank -%}
+    <span class="vq-breadcrumb__sep" aria-hidden="true">&rarr;</span>
+    <span aria-current="page">{{ current | escape }}</span>
+  {%- endif -%}
+</nav>

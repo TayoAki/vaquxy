@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-search",
+      "settings": {
+        "enable_sorting": true,
+        "enable_filters": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

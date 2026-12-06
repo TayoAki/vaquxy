@@ -1,0 +1,246 @@
+{%- liquid
+  assign footer_logo = settings.footer_logo | default: settings.logo
+  assign has_social = false
+  if settings.social_instagram != blank or settings.social_tiktok != blank or settings.social_x != blank or settings.social_facebook != blank or settings.social_youtube != blank
+    assign has_social = true
+  endif
+-%}
+<footer class="vq-footer">
+  <div class="vq-footer__container">
+    <div class="vq-footer__top">
+      <div class="vq-footer__brand">
+        <a class="vq-footer__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+          {%- if section.settings.show_logo and footer_logo != blank -%}
+            {%- assign footer_logo_h = 360 | divided_by: footer_logo.aspect_ratio | round -%}
+            <img
+              src="{{ footer_logo | image_url: width: 360 }}"
+              alt="{{ footer_logo.alt | default: shop.name | escape }}"
+              width="360"
+              height="{{ footer_logo_h }}"
+              loading="lazy"
+            >
+          {%- else -%}
+            <span class="vq-footer__logo-text">{{ settings.wordmark | default: shop.name | escape }}</span>
+          {%- endif -%}
+        </a>
+        {%- if section.settings.description != blank -%}
+          <p class="vq-footer__desc">{{ section.settings.description | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.email != blank -%}
+          <p class="vq-footer__contact">
+            {{ 'sections.footer.email_us' | t }}:
+            <a href="mailto:{{ section.settings.email | escape }}">{{ section.settings.email | escape }}</a>
+          </p>
+        {%- endif -%}
+        {%- if has_social -%}
+          <ul class="vq-footer__social" aria-label="{{ 'sections.footer.social' | t }}">
+            {%- if settings.social_instagram != blank -%}
+              <li><a class="vq-footer__social-item" href="{{ settings.social_instagram | escape }}" target="_blank" rel="noopener" aria-label="Instagram">{%- render 'icon', name: 'instagram' -%}</a></li>
+            {%- endif -%}
+            {%- if settings.social_tiktok != blank -%}
+              <li><a class="vq-footer__social-item" href="{{ settings.social_tiktok | escape }}" target="_blank" rel="noopener" aria-label="TikTok">{%- render 'icon', name: 'tiktok' -%}</a></li>
+            {%- endif -%}
+            {%- if settings.social_x != blank -%}
+              <li><a class="vq-footer__social-item" href="{{ settings.social_x | escape }}" target="_blank" rel="noopener" aria-label="X">{%- render 'icon', name: 'x' -%}</a></li>
+            {%- endif -%}
+            {%- if settings.social_facebook != blank -%}
+              <li><a class="vq-footer__social-item" href="{{ settings.social_facebook | escape }}" target="_blank" rel="noopener" aria-label="Facebook">{%- render 'icon', name: 'facebook' -%}</a></li>
+            {%- endif -%}
+            {%- if settings.social_youtube != blank -%}
+              <li><a class="vq-footer__social-item" href="{{ settings.social_youtube | escape }}" target="_blank" rel="noopener" aria-label="YouTube">{%- render 'icon', name: 'youtube' -%}</a></li>
+            {%- endif -%}
+          </ul>
+        {%- endif -%}
+        {%- if section.settings.show_country_selector and localization.available_countries.size > 1 -%}
+          <div>
+            <span class="vq-footer__locale-label">{{ 'general.localization.label' | t }}</span>
+            {%- render 'country-selector', id: 'FooterLocale', up: true -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="vq-footer__menus">
+        {%- for block in section.blocks -%}
+          <div class="vq-footer__menu" {{ block.shopify_attributes }}>
+            {%- if block.settings.title != blank -%}
+              <h2 class="vq-footer__menu-title">{{ block.settings.title | escape }}</h2>
+            {%- endif -%}
+            {%- case block.type -%}
+              {%- when 'menu' -%}
+                <ul class="vq-footer__links">
+                  {%- for link in block.settings.menu.links -%}
+                    <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              {%- when 'policies' -%}
+                <ul class="vq-footer__links">
+                  {%- for policy in shop.policies -%}
+                    <li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              {%- when 'contact' -%}
+                <ul class="vq-footer__links">
+                  {%- if block.settings.email != blank -%}
+                    <li><a href="mailto:{{ block.settings.email | escape }}">{{ 'sections.footer.email_us' | t }}</a></li>
+                  {%- endif -%}
+                  {%- if block.settings.link != blank and block.settings.link_label != blank -%}
+                    <li><a href="{{ block.settings.link }}">{{ block.settings.link_label | escape }}</a></li>
+                  {%- endif -%}
+                </ul>
+              {%- when 'text' -%}
+                <div class="vq-footer__text">{{ block.settings.text }}</div>
+            {%- endcase -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="vq-footer__bottom">
+      <div class="vq-footer__bottom-inner">
+        <p class="vq-footer__copy">
+          &copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}. {{ 'sections.footer.rights' | t }}
+          {%- if section.settings.show_powered_by %} {{ powered_by_link }}{% endif -%}
+        </p>
+        {%- if section.settings.show_payments and shop.enabled_payment_types.size > 0 -%}
+          <div class="vq-footer__payments">
+            <span class="vq-footer__pay-label">{{ 'sections.footer.payments' | t }}</span>
+            <ul class="vq-footer__pay-icons">
+              {%- for type in shop.enabled_payment_types -%}
+                <li class="vq-footer__pay-icon">{{ type | replace: '_', ' ' | escape }}</li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+        <button type="button" class="vq-footer__top-btn" data-back-to-top>{{ 'general.back_to_top' | t }} &uarr;</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_logo",
+      "label": "Show logo image",
+      "info": "Set the logo in Theme settings > Brand. Shows the wordmark when off or when no logo is set.",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Shop now and elevate your style with our exclusive streetwear collection. Limited stock available."
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Contact email"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_country_selector",
+      "label": "Show country/currency selector",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payments",
+      "label": "Show accepted payment methods",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_powered_by",
+      "label": "Show \"Powered by Shopify\"",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Shop"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu",
+          "default": "main-menu"
+        }
+      ]
+    },
+    {
+      "type": "policies",
+      "name": "Policies",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Policies"
+        },
+        {
+          "type": "paragraph",
+          "content": "Lists the policies you have published in Settings > Policies."
+        }
+      ]
+    },
+    {
+      "type": "contact",
+      "name": "Contact links",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Contact Us"
+        },
+        {
+          "type": "text",
+          "id": "email",
+          "label": "Email address"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "Contact form"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "About"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Share store details, promotions or brand content.</p>"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
