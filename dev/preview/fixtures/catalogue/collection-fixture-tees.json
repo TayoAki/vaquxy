@@ -1,0 +1,1312 @@
+{
+ "products": [
+  {
+   "id": 9000000000001,
+   "title": "Fixture Tee 1",
+   "handle": "fixture-tee-1",
+   "body_html": "<p>Fixture product 1 &amp; its description.</p>",
+   "published_at": "2026-01-01T10:00:00-05:00",
+   "created_at": "2026-01-01T09:00:00-05:00",
+   "updated_at": "2026-02-01T09:00:00-05:00",
+   "vendor": "Fixture Vendor",
+   "product_type": "Tee",
+   "tags": [
+    "fixture",
+    "odd"
+   ],
+   "variants": [
+    {
+     "id": 9100000000010,
+     "title": "S",
+     "option1": "S",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-1-S",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "11.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 9000000000001,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    },
+    {
+     "id": 9100000000011,
+     "title": "M",
+     "option1": "M",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-1-M",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "11.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 9000000000001,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    },
+    {
+     "id": 9100000000012,
+     "title": "L",
+     "option1": "L",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-1-L",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "11.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 9000000000001,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 9200000000011,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "position": 1,
+     "updated_at": "2026-01-01T09:00:00-05:00",
+     "product_id": 9000000000001,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0000/0001/files/fixture-1-1.png?v=1700000000",
+     "width": 1200,
+     "height": 1500
+    },
+    {
+     "id": 9200000000012,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "position": 2,
+     "updated_at": "2026-01-01T09:00:00-05:00",
+     "product_id": 9000000000001,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0000/0001/files/fixture-1-2.png?v=1700000000",
+     "width": 1200,
+     "height": 1500
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "S",
+      "M",
+      "L"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9000000000002,
+   "title": "Fixture Tee 2",
+   "handle": "fixture-tee-2",
+   "body_html": "<p>Fixture product 2 &amp; its description.</p>",
+   "published_at": "2026-01-02T10:00:00-05:00",
+   "created_at": "2026-01-02T09:00:00-05:00",
+   "updated_at": "2026-02-01T09:00:00-05:00",
+   "vendor": "Fixture Vendor",
+   "product_type": "Tee",
+   "tags": [
+    "fixture",
+    "even"
+   ],
+   "variants": [
+    {
+     "id": 9100000000020,
+     "title": "S",
+     "option1": "S",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-2-S",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "12.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 9000000000002,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    },
+    {
+     "id": 9100000000021,
+     "title": "M",
+     "option1": "M",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-2-M",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "12.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 9000000000002,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    },
+    {
+     "id": 9100000000022,
+     "title": "L",
+     "option1": "L",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-2-L",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "12.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 9000000000002,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 9200000000021,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "position": 1,
+     "updated_at": "2026-01-01T09:00:00-05:00",
+     "product_id": 9000000000002,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0000/0001/files/fixture-2-1.png?v=1700000000",
+     "width": 1200,
+     "height": 1500
+    },
+    {
+     "id": 9200000000022,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "position": 2,
+     "updated_at": "2026-01-01T09:00:00-05:00",
+     "product_id": 9000000000002,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0000/0001/files/fixture-2-2.png?v=1700000000",
+     "width": 1200,
+     "height": 1500
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "S",
+      "M",
+      "L"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9000000000003,
+   "title": "Fixture Tee 3",
+   "handle": "fixture-tee-3",
+   "body_html": "<p>Fixture product 3 &amp; its description.</p>",
+   "published_at": "2026-01-03T10:00:00-05:00",
+   "created_at": "2026-01-03T09:00:00-05:00",
+   "updated_at": "2026-02-01T09:00:00-05:00",
+   "vendor": "Fixture Vendor",
+   "product_type": "Tee",
+   "tags": [
+    "fixture",
+    "odd"
+   ],
+   "variants": [
+    {
+     "id": 9100000000030,
+     "title": "S",
+     "option1": "S",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-3-S",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "13.50",
+     "grams": 200,
+     "compare_at_price": "40.00",
+     "position": 1,
+     "product_id": 9000000000003,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    },
+    {
+     "id": 9100000000031,
+     "title": "M",
+     "option1": "M",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-3-M",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "13.50",
+     "grams": 200,
+     "compare_at_price": "40.00",
+     "position": 2,
+     "product_id": 9000000000003,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    },
+    {
+     "id": 9100000000032,
+     "title": "L",
+     "option1": "L",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-3-L",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "13.50",
+     "grams": 200,
+     "compare_at_price": "40.00",
+     "position": 3,
+     "product_id": 9000000000003,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 9200000000031,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "position": 1,
+     "updated_at": "2026-01-01T09:00:00-05:00",
+     "product_id": 9000000000003,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0000/0001/files/fixture-3-1.png?v=1700000000",
+     "width": 1200,
+     "height": 1500
+    },
+    {
+     "id": 9200000000032,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "position": 2,
+     "updated_at": "2026-01-01T09:00:00-05:00",
+     "product_id": 9000000000003,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0000/0001/files/fixture-3-2.png?v=1700000000",
+     "width": 1200,
+     "height": 1500
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "S",
+      "M",
+      "L"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9000000000004,
+   "title": "Fixture Tee 4",
+   "handle": "fixture-tee-4",
+   "body_html": "<p>Fixture product 4 &amp; its description.</p>",
+   "published_at": "2026-01-04T10:00:00-05:00",
+   "created_at": "2026-01-04T09:00:00-05:00",
+   "updated_at": "2026-02-01T09:00:00-05:00",
+   "vendor": "Fixture Vendor",
+   "product_type": "Tee",
+   "tags": [
+    "fixture",
+    "even"
+   ],
+   "variants": [
+    {
+     "id": 9100000000040,
+     "title": "S",
+     "option1": "S",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-4-S",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "14.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 9000000000004,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    },
+    {
+     "id": 9100000000041,
+     "title": "M",
+     "option1": "M",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-4-M",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "14.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 9000000000004,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    },
+    {
+     "id": 9100000000042,
+     "title": "L",
+     "option1": "L",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-4-L",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "14.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 9000000000004,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 9200000000041,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "position": 1,
+     "updated_at": "2026-01-01T09:00:00-05:00",
+     "product_id": 9000000000004,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0000/0001/files/fixture-4-1.png?v=1700000000",
+     "width": 1200,
+     "height": 1500
+    },
+    {
+     "id": 9200000000042,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "position": 2,
+     "updated_at": "2026-01-01T09:00:00-05:00",
+     "product_id": 9000000000004,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0000/0001/files/fixture-4-2.png?v=1700000000",
+     "width": 1200,
+     "height": 1500
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "S",
+      "M",
+      "L"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9000000000005,
+   "title": "Fixture Tee 5",
+   "handle": "fixture-tee-5",
+   "body_html": "<p>Fixture product 5 &amp; its description.</p>",
+   "published_at": "2026-01-05T10:00:00-05:00",
+   "created_at": "2026-01-05T09:00:00-05:00",
+   "updated_at": "2026-02-01T09:00:00-05:00",
+   "vendor": "Fixture Vendor",
+   "product_type": "Tee",
+   "tags": [
+    "fixture",
+    "odd"
+   ],
+   "variants": [
+    {
+     "id": 9100000000050,
+     "title": "S",
+     "option1": "S",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-5-S",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "15.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 9000000000005,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    },
+    {
+     "id": 9100000000051,
+     "title": "M",
+     "option1": "M",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-5-M",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "15.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 9000000000005,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    },
+    {
+     "id": 9100000000052,
+     "title": "L",
+     "option1": "L",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-5-L",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "15.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 9000000000005,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 9200000000051,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "position": 1,
+     "updated_at": "2026-01-01T09:00:00-05:00",
+     "product_id": 9000000000005,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0000/0001/files/fixture-5-1.png?v=1700000000",
+     "width": 1200,
+     "height": 1500
+    },
+    {
+     "id": 9200000000052,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "position": 2,
+     "updated_at": "2026-01-01T09:00:00-05:00",
+     "product_id": 9000000000005,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0000/0001/files/fixture-5-2.png?v=1700000000",
+     "width": 1200,
+     "height": 1500
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "S",
+      "M",
+      "L"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9000000000006,
+   "title": "Fixture Tee 6",
+   "handle": "fixture-tee-6",
+   "body_html": "<p>Fixture product 6 &amp; its description.</p>",
+   "published_at": "2026-01-06T10:00:00-05:00",
+   "created_at": "2026-01-06T09:00:00-05:00",
+   "updated_at": "2026-02-01T09:00:00-05:00",
+   "vendor": "Fixture Vendor",
+   "product_type": "Tee",
+   "tags": [
+    "fixture",
+    "even"
+   ],
+   "variants": [
+    {
+     "id": 9100000000060,
+     "title": "S",
+     "option1": "S",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-6-S",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "16.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 9000000000006,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    },
+    {
+     "id": 9100000000061,
+     "title": "M",
+     "option1": "M",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-6-M",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "16.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 9000000000006,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    },
+    {
+     "id": 9100000000062,
+     "title": "L",
+     "option1": "L",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-6-L",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "16.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 9000000000006,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 9200000000061,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "position": 1,
+     "updated_at": "2026-01-01T09:00:00-05:00",
+     "product_id": 9000000000006,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0000/0001/files/fixture-6-1.png?v=1700000000",
+     "width": 1200,
+     "height": 1500
+    },
+    {
+     "id": 9200000000062,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "position": 2,
+     "updated_at": "2026-01-01T09:00:00-05:00",
+     "product_id": 9000000000006,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0000/0001/files/fixture-6-2.png?v=1700000000",
+     "width": 1200,
+     "height": 1500
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "S",
+      "M",
+      "L"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9000000000007,
+   "title": "Fixture Tee 7",
+   "handle": "fixture-tee-7",
+   "body_html": "<p>Fixture product 7 &amp; its description.</p>",
+   "published_at": "2026-01-07T10:00:00-05:00",
+   "created_at": "2026-01-07T09:00:00-05:00",
+   "updated_at": "2026-02-01T09:00:00-05:00",
+   "vendor": "Fixture Vendor",
+   "product_type": "Tee",
+   "tags": [
+    "fixture",
+    "odd"
+   ],
+   "variants": [
+    {
+     "id": 9100000000070,
+     "title": "S",
+     "option1": "S",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-7-S",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "17.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 9000000000007,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    },
+    {
+     "id": 9100000000071,
+     "title": "M",
+     "option1": "M",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-7-M",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "17.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 9000000000007,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    },
+    {
+     "id": 9100000000072,
+     "title": "L",
+     "option1": "L",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-7-L",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "17.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 9000000000007,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 9200000000071,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "position": 1,
+     "updated_at": "2026-01-01T09:00:00-05:00",
+     "product_id": 9000000000007,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0000/0001/files/fixture-7-1.png?v=1700000000",
+     "width": 1200,
+     "height": 1500
+    },
+    {
+     "id": 9200000000072,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "position": 2,
+     "updated_at": "2026-01-01T09:00:00-05:00",
+     "product_id": 9000000000007,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0000/0001/files/fixture-7-2.png?v=1700000000",
+     "width": 1200,
+     "height": 1500
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "S",
+      "M",
+      "L"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9000000000008,
+   "title": "Fixture Tee 8",
+   "handle": "fixture-tee-8",
+   "body_html": "<p>Fixture product 8 &amp; its description.</p>",
+   "published_at": "2026-01-08T10:00:00-05:00",
+   "created_at": "2026-01-08T09:00:00-05:00",
+   "updated_at": "2026-02-01T09:00:00-05:00",
+   "vendor": "Fixture Vendor",
+   "product_type": "Tee",
+   "tags": [
+    "fixture",
+    "even"
+   ],
+   "variants": [
+    {
+     "id": 9100000000080,
+     "title": "S",
+     "option1": "S",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-8-S",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "18.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 9000000000008,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    },
+    {
+     "id": 9100000000081,
+     "title": "M",
+     "option1": "M",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-8-M",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "18.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 9000000000008,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    },
+    {
+     "id": 9100000000082,
+     "title": "L",
+     "option1": "L",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-8-L",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "18.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 9000000000008,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 9200000000081,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "position": 1,
+     "updated_at": "2026-01-01T09:00:00-05:00",
+     "product_id": 9000000000008,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0000/0001/files/fixture-8-1.png?v=1700000000",
+     "width": 1200,
+     "height": 1500
+    },
+    {
+     "id": 9200000000082,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "position": 2,
+     "updated_at": "2026-01-01T09:00:00-05:00",
+     "product_id": 9000000000008,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0000/0001/files/fixture-8-2.png?v=1700000000",
+     "width": 1200,
+     "height": 1500
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "S",
+      "M",
+      "L"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9000000000009,
+   "title": "Fixture Tee 9",
+   "handle": "fixture-tee-9",
+   "body_html": "<p>Fixture product 9 &amp; its description.</p>",
+   "published_at": "2026-01-09T10:00:00-05:00",
+   "created_at": "2026-01-09T09:00:00-05:00",
+   "updated_at": "2026-02-01T09:00:00-05:00",
+   "vendor": "Fixture Vendor",
+   "product_type": "Tee",
+   "tags": [
+    "fixture",
+    "odd"
+   ],
+   "variants": [
+    {
+     "id": 9100000000090,
+     "title": "S",
+     "option1": "S",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-9-S",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "19.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 9000000000009,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    },
+    {
+     "id": 9100000000091,
+     "title": "M",
+     "option1": "M",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-9-M",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "19.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 9000000000009,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    },
+    {
+     "id": 9100000000092,
+     "title": "L",
+     "option1": "L",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-9-L",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "19.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 9000000000009,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 9200000000091,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "position": 1,
+     "updated_at": "2026-01-01T09:00:00-05:00",
+     "product_id": 9000000000009,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0000/0001/files/fixture-9-1.png?v=1700000000",
+     "width": 1200,
+     "height": 1500
+    },
+    {
+     "id": 9200000000092,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "position": 2,
+     "updated_at": "2026-01-01T09:00:00-05:00",
+     "product_id": 9000000000009,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0000/0001/files/fixture-9-2.png?v=1700000000",
+     "width": 1200,
+     "height": 1500
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "S",
+      "M",
+      "L"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9000000000010,
+   "title": "Fixture Tee 10",
+   "handle": "fixture-tee-10",
+   "body_html": "<p>Fixture product 10 &amp; its description.</p>",
+   "published_at": "2026-01-10T10:00:00-05:00",
+   "created_at": "2026-01-10T09:00:00-05:00",
+   "updated_at": "2026-02-01T09:00:00-05:00",
+   "vendor": "Fixture Vendor",
+   "product_type": "Tee",
+   "tags": [
+    "fixture",
+    "even"
+   ],
+   "variants": [
+    {
+     "id": 9100000000100,
+     "title": "S",
+     "option1": "S",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-10-S",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "20.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 9000000000010,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    },
+    {
+     "id": 9100000000101,
+     "title": "M",
+     "option1": "M",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-10-M",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "20.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 9000000000010,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    },
+    {
+     "id": 9100000000102,
+     "title": "L",
+     "option1": "L",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-10-L",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "20.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 9000000000010,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 9200000000101,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "position": 1,
+     "updated_at": "2026-01-01T09:00:00-05:00",
+     "product_id": 9000000000010,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0000/0001/files/fixture-10-1.png?v=1700000000",
+     "width": 1200,
+     "height": 1500
+    },
+    {
+     "id": 9200000000102,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "position": 2,
+     "updated_at": "2026-01-01T09:00:00-05:00",
+     "product_id": 9000000000010,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0000/0001/files/fixture-10-2.png?v=1700000000",
+     "width": 1200,
+     "height": 1500
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "S",
+      "M",
+      "L"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9000000000011,
+   "title": "Fixture Tee 11",
+   "handle": "fixture-tee-11",
+   "body_html": "<p>Fixture product 11 &amp; its description.</p>",
+   "published_at": "2026-01-11T10:00:00-05:00",
+   "created_at": "2026-01-11T09:00:00-05:00",
+   "updated_at": "2026-02-01T09:00:00-05:00",
+   "vendor": "Fixture Vendor",
+   "product_type": "Tee",
+   "tags": [
+    "fixture",
+    "odd"
+   ],
+   "variants": [
+    {
+     "id": 9100000000110,
+     "title": "S",
+     "option1": "S",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-11-S",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "21.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 9000000000011,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    },
+    {
+     "id": 9100000000111,
+     "title": "M",
+     "option1": "M",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-11-M",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "21.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 9000000000011,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    },
+    {
+     "id": 9100000000112,
+     "title": "L",
+     "option1": "L",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-11-L",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "21.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 9000000000011,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 9200000000111,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "position": 1,
+     "updated_at": "2026-01-01T09:00:00-05:00",
+     "product_id": 9000000000011,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0000/0001/files/fixture-11-1.png?v=1700000000",
+     "width": 1200,
+     "height": 1500
+    },
+    {
+     "id": 9200000000112,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "position": 2,
+     "updated_at": "2026-01-01T09:00:00-05:00",
+     "product_id": 9000000000011,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0000/0001/files/fixture-11-2.png?v=1700000000",
+     "width": 1200,
+     "height": 1500
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "S",
+      "M",
+      "L"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9000000000012,
+   "title": "Fixture Tee 12",
+   "handle": "fixture-tee-12",
+   "body_html": "<p>Fixture product 12 &amp; its description.</p>",
+   "published_at": "2026-01-12T10:00:00-05:00",
+   "created_at": "2026-01-12T09:00:00-05:00",
+   "updated_at": "2026-02-01T09:00:00-05:00",
+   "vendor": "Fixture Vendor",
+   "product_type": "Tee",
+   "tags": [
+    "fixture",
+    "even"
+   ],
+   "variants": [
+    {
+     "id": 9100000000120,
+     "title": "S",
+     "option1": "S",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-12-S",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "1234.50",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 9000000000012,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    },
+    {
+     "id": 9100000000121,
+     "title": "M",
+     "option1": "M",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-12-M",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "1234.50",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 9000000000012,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    },
+    {
+     "id": 9100000000122,
+     "title": "L",
+     "option1": "L",
+     "option2": null,
+     "option3": null,
+     "sku": "FX-12-L",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "1234.50",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 9000000000012,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "updated_at": "2026-02-01T09:00:00-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 9200000000121,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "position": 1,
+     "updated_at": "2026-01-01T09:00:00-05:00",
+     "product_id": 9000000000012,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0000/0001/files/fixture-12-1.png?v=1700000000",
+     "width": 1200,
+     "height": 1500
+    },
+    {
+     "id": 9200000000122,
+     "created_at": "2026-01-01T09:00:00-05:00",
+     "position": 2,
+     "updated_at": "2026-01-01T09:00:00-05:00",
+     "product_id": 9000000000012,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0000/0001/files/fixture-12-2.png?v=1700000000",
+     "width": 1200,
+     "height": 1500
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "S",
+      "M",
+      "L"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -30,8 +30,16 @@ function curl(url, extraArgs = [], encoding = 'utf8') {
   );
 }
 
+// Where the catalogue JSON is read from. A fixed directory (fixtures) is never refetched.
+let catalogueDir = CACHE_DIR;
+let catalogueOffline = false;
+
 function cachedJson(name, urlPath, refresh) {
-  const file = path.join(CACHE_DIR, name);
+  const file = path.join(catalogueDir, name);
+  if (catalogueOffline) {
+    if (!fs.existsSync(file)) return null;
+    return JSON.parse(fs.readFileSync(file, 'utf8'));
+  }
   if (!refresh && fs.existsSync(file)) {
     try {
       return JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -41,7 +49,7 @@ function cachedJson(name, urlPath, refresh) {
   }
   const text = curl(STORE_ORIGIN + urlPath, ['-H', 'Accept: application/json']);
   const json = JSON.parse(text);
-  fs.mkdirSync(CACHE_DIR, { recursive: true });
+  fs.mkdirSync(catalogueDir, { recursive: true });
   fs.writeFileSync(file, text);
   return json;
 }
@@ -142,7 +150,9 @@ function normaliseProduct(raw) {
  * Load the catalogue. Never throws: with no cache and no network the store is simply empty
  * (every page still renders, product/collection URLs 404).
  */
-function loadCatalogue({ refresh = false } = {}) {
+function loadCatalogue({ refresh = false, dir = null } = {}) {
+  catalogueDir = dir ? path.resolve(dir) : CACHE_DIR;
+  catalogueOffline = !!dir;
   let rawProducts = [];
   let rawCollections = [];
   try {
@@ -270,7 +280,7 @@ function readImageSize(buf) {
 
 /** @returns {{width:number,height:number}|null} */
 function probeImageSize(key, httpsUrl) {
-  if (process.env.PREVIEW_NO_PROBE) return null;
+  if (process.env.PREVIEW_NO_PROBE || catalogueOffline) return null;
   if (!imageMeta) {
     try {
       imageMeta = JSON.parse(fs.readFileSync(META_FILE, 'utf8'));

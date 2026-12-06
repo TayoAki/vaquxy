@@ -429,9 +429,11 @@ function registerFilters(engine, app) {
     },
     time_tag(value, ...args) {
       const { positional, named } = splitArgs(args);
+      const v = toValue(value);
+      if (v === null || v === undefined || v === '') return '';
       const format = named.format ? DATE_FORMATS[str(named.format)] || DATE_FORMATS.date : positional[0] ? str(positional[0]) : DATE_FORMATS.default;
-      const iso = builtinDate.call(this, toValue(value), '%Y-%m-%dT%H:%M:%SZ', 0);
-      const text = builtinDate.call(this, toValue(value), format);
+      const iso = named.datetime ? builtinDate.call(this, v, str(named.datetime)) : builtinDate.call(this, v, '%Y-%m-%dT%H:%M:%SZ', 0);
+      const text = builtinDate.call(this, v, format);
       return `<time datetime="${escapeHtml(iso)}">${escapeHtml(text)}</time>`;
     },
 
@@ -731,6 +733,70 @@ function registerFilters(engine, app) {
       }
       if (p.next) out.push(`<span class="next"><a href="${p.next.url}" title="">${named.next ? str(named.next) : p.next.title}</a></span>`);
       return out.join(' ');
+    },
+    format_address(input) {
+      const a = toValue(input);
+      if (!a || typeof a !== 'object') return '';
+      const name = a.name || [a.first_name, a.last_name].filter(Boolean).join(' ');
+      const country = a.country && typeof a.country === 'object' ? a.country.name : a.country;
+      const cityLine = [a.city, a.province_code || a.province, a.zip].filter(Boolean).join(' ');
+      const lines = [name, a.company, a.address1, a.address2, cityLine, country].filter((l) => l !== null && l !== undefined && l !== '');
+      return `<p>${lines.map((l) => escapeHtml(l)).join('<br>')}</p>`;
+    },
+    // Gift card codes are shown in groups of four characters.
+    format_code(code) {
+      return (str(code).match(/.{1,4}/g) || []).join(' ');
+    },
+
+    /* ---- media (the public products.json feed only has images, so these rarely run) ---- */
+    media_tag(media, ...args) {
+      const m = toValue(media);
+      const type = m && m.media_type;
+      if (type === 'video') return filters.video_tag.call(this, media, ...args);
+      if (type === 'external_video') return filters.external_video_tag.call(this, media, ...args);
+      if (type === 'model') return filters.model_viewer_tag.call(this, media, ...args);
+      return filters.image_tag.call(this, filters.image_url.call(this, media, ['width', 1024]), ...args);
+    },
+    video_tag(media, ...args) {
+      const m = toValue(media);
+      if (!m || typeof m !== 'object') return '';
+      const { named } = splitArgs(args);
+      const bool = ['autoplay', 'loop', 'muted', 'controls'].filter((k) => named[k] === true).map((k) => ` ${k}="${k}"`).join('');
+      const extra = Object.entries(named)
+        .filter(([k, v]) => !['autoplay', 'loop', 'muted', 'controls', 'image_size'].includes(k) && v !== false && v !== null)
+        .map(([k, v]) => ` ${k}="${escapeHtml(str(v))}"`)
+        .join('');
+      const posterUrl = m.preview_image ? filters.image_url.call(this, m.preview_image, ['width', 1200]) : null;
+      const poster = posterUrl ? ` poster="${escapeHtml(posterUrl)}"` : '';
+      const sources = (Array.isArray(m.sources) ? m.sources : []).map((s) => `<source src="${escapeHtml(s.url)}" type="${escapeHtml(s.mime_type)}">`).join('');
+      return `<video playsinline="playsinline"${bool}${extra}${poster}>${sources}</video>`;
+    },
+    external_video_url(media, ...args) {
+      const m = toValue(media);
+      if (!m || typeof m !== 'object') return '';
+      const { named } = splitArgs(args);
+      const params = Object.entries(named).map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v === true ? 1 : v === false ? 0 : str(v))}`);
+      const base = m.host === 'vimeo' ? `https://player.vimeo.com/video/${m.external_id}` : `https://www.youtube.com/embed/${m.external_id}`;
+      const out = new String(params.length ? `${base}?${params.join('&')}` : base);
+      out.__media = m;
+      return out;
+    },
+    external_video_tag(input, ...args) {
+      const m = input && input.__media ? input.__media : toValue(input);
+      const url = input && input.__media ? String(input) : m && m.external_id ? filters.external_video_url.call(this, m).toString() : str(input);
+      if (!url) return '';
+      const { named } = splitArgs(args);
+      const extra = Object.entries(named).map(([k, v]) => ` ${k}="${escapeHtml(str(v))}"`).join('');
+      const title = m && m.alt ? escapeHtml(m.alt) : '';
+      return `<iframe frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen" src="${escapeHtml(url)}" title="${title}"${extra}></iframe>`;
+    },
+    model_viewer_tag(media, ...args) {
+      const m = toValue(media);
+      if (!m || typeof m !== 'object') return '';
+      const { named } = splitArgs(args);
+      const extra = Object.entries(named).map(([k, v]) => ` ${k.replace(/_/g, '-')}="${escapeHtml(str(v))}"`).join('');
+      const src = Array.isArray(m.sources) && m.sources[0] ? m.sources[0].url : '';
+      return `<model-viewer src="${escapeHtml(src)}" camera-controls="true" style="display: block; position: relative;" data-shopify-feature="1.12" alt="${escapeHtml(m.alt || '')}"${extra}></model-viewer>`;
     },
     metafield_tag: () => '',
     metafield_text: () => '',
