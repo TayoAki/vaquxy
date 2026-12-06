@@ -1,0 +1,9 @@
+{
+  "fx": {
+    "plain": "Tom & Jerry",
+    "rich_html": "<b>Bold</b> text",
+    "greeting": "Hello {{ name }}",
+    "placed_html": "Placed on {{ date }}",
+    "items": { "one": "{{ count }} item", "other": "{{ count }} items" }
+  }
+}

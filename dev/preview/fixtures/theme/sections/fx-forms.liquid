@@ -1,0 +1,12 @@
+{%- assign product = all_products['fixture-tee-1'] -%}
+<div class="fx-forms">
+{% form 'product', product, id: 'fx-product-form', class: 'fx-form', data-kind: 'product' %}<input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">{% endform %}
+{% form 'contact' %}{% if form.posted_successfully? %}<p class="fx-posted">Thanks</p>{% endif %}<input name="contact[email]">{% endform %}
+{% form 'customer', id: 'fx-newsletter' %}<input name="contact[email]">{% endform %}
+{% form 'cart', cart, class: 'fx-cart-form' %}<button name="checkout">Checkout</button>{% endform %}
+{% form 'localization', id: 'fx-locale' %}<input name="country_code" value="{{ localization.country.iso_code }}">{% endform %}
+{% form 'customer_login' %}<input name="customer[email]">{% endform %}
+</div>
+{% schema %}
+{ "name": "Fixture forms", "settings": [] }
+{% endschema %}

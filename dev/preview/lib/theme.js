@@ -421,12 +421,10 @@ class Runtime {
       return `translation missing: en.${key}`;
     }
     const html = /_html$/.test(key) || /\.html$/.test(key);
-    const out = node.replace(/\{\{\s*([\w-]+)\s*\}\}/g, (all, name) => {
-      if (!(name in params)) return '';
-      const value = str(params[name]);
-      return html ? escapeHtml(value) : value;
-    });
-    // Translations are HTML-escaped unless the key ends in _html (same as Shopify).
+    const out = node.replace(/\{\{\s*([\w-]+)\s*\}\}/g, (all, name) => (name in params ? str(params[name]) : ''));
+    // The result (text and interpolated values) is HTML-escaped unless the key ends in _html,
+    // in which case nothing is escaped: themes pass markup such as `time_tag` output into
+    // `_html` translations.
     return html ? out : escapeHtml(out);
   }
 
@@ -853,6 +851,7 @@ class Runtime {
       subscription_policy: null,
       customer_accounts_enabled: true,
       customer_accounts_optional: true,
+      checkout: { guest_login: false },
       accepts_gift_cards: true,
       taxes_included: false,
       products_count: store.products.length,
@@ -924,7 +923,13 @@ class Runtime {
     const limit = Math.max(1, Math.min(10, parseInt(params.get('resources[limit]'), 10) || 10));
     const words = searchWords(terms);
     const has = (t) => performed && types.includes(t);
-    const products = has('product') ? this.searchProducts(terms, limit).map((p) => this.productDrop(p)) : [];
+    // resources[options][unavailable_products]: show | hide | last (Shopify's default is "last").
+    const unavailable = params.get('resources[options][unavailable_products]') || 'last';
+    let found = has('product') ? this.searchProducts(terms) : [];
+    const inStock = (p) => p.variants.some((v) => v.available);
+    if (unavailable === 'hide') found = found.filter(inStock);
+    else if (unavailable === 'last') found = found.filter(inStock).concat(found.filter((p) => !inStock(p)));
+    const products = found.slice(0, limit).map((p) => this.productDrop(p));
     const collections = has('collection')
       ? this.app.store.collections.filter((c) => matchScore(words, c.title, c.handle) > 0).slice(0, limit).map((c) => this.collection(c.handle))
       : [];

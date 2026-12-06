@@ -47,7 +47,8 @@ differ, so these are adapted rather than copied:
 | Token | CSS variable | Hex | Use |
 |---|---|---|---|
 | White | `--vq-white` | `#ffffff` | page background, cards |
-| Off-white | `--vq-off` | `#f7f7f7` | alt sections, image wells |
+| Off-white | `--vq-off` | `#f7f7f7` | alt sections, summary boxes |
+| Image well | `--vq-well` | `#ffffff` | behind product photos (cards, gallery, quick shop, cart lines, search, contain-mode category tiles). Theme setting *Product image background*. The reference CSS declares `#f7f7f7` wells; Vaquxy's product photos sit on white, so the default is white to avoid a visible box around each photo. |
 | Border | `--vq-brd` | `#e2e2e2` | all 1px hairlines |
 | Gray | `--vq-gray` | `#888888` | meta text, struck prices |
 | Dark gray | `--vq-dk` | `#444444` | body copy on white |

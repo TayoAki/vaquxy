@@ -6,7 +6,8 @@
   "license": "UNLICENSED",
   "scripts": {
     "start": "node server.js",
-    "screenshot": "node screenshot.js"
+    "screenshot": "node screenshot.js",
+    "test": "node fixtures/run.js"
   },
   "dependencies": {
     "liquidjs": "^10.21.1"

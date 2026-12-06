@@ -1,0 +1,7 @@
+<p class="fx-static" data-id="{{ section.id }}" data-location="{{ section.location }}">{{ section.settings.text }}</p>
+{% schema %}
+{
+  "name": "Fixture static",
+  "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "Static default" }]
+}
+{% endschema %}

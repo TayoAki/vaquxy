@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+<meta charset="utf-8">
+<title>{{ page_title }}</title>
+{{ content_for_header }}
+{{ 'fixture.css' | asset_url | stylesheet_tag }}
+</head>
+<body class="template-{{ template.name }}{% if template.suffix %} suffix-{{ template.suffix }}{% endif %}" data-template="{{ template }}" data-page-type="{{ request.page_type }}">
+{% sections 'fx-group' %}
+<main id="MainContent">{{ content_for_layout }}</main>
+{% section 'fx-static' %}
+<p id="fx-globals" data-shop="{{ shop.name }}" data-text="{{ settings.fx_text }}" data-color="{{ settings.fx_color }}" data-flag="{{ settings.fx_flag }}" data-cart="{{ cart.item_count }}" data-customer="{% if customer %}yes{% else %}no{% endif %}">{{ linklists['main-menu'].links.size }} menu links</p>
+</body>
+</html>

@@ -1,0 +1,4 @@
+<p class="fx-cart" data-count="{{ cart.item_count }}" data-total="{{ cart.total_price | money }}">{% for item in cart.items %}{{ item.product.title }} / {{ item.variant.title }} x{{ item.quantity }} = {{ item.final_line_price | money }};{% endfor %}{% if cart.item_count == 0 %}empty{% endif %}</p>
+{% schema %}
+{ "name": "Fixture cart", "settings": [] }
+{% endschema %}

@@ -1,0 +1,55 @@
+{%- liquid
+  assign product = all_products['fixture-tee-3']
+  assign pct = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round
+-%}
+<ul class="fx-filters">
+  <li data-t="money">{{ 1350 | money }}</li>
+  <li data-t="money-thousands">{{ 123450 | money }}</li>
+  <li data-t="money-nozeros">{{ 7000 | money_without_trailing_zeros }}</li>
+  <li data-t="money-currency">{{ 1350 | money_with_currency }}</li>
+  <li data-t="money-plain">{{ 1350 | money_without_currency }}</li>
+  <li data-t="t-plain">{{ 'fx.plain' | t }}</li>
+  <li data-t="t-html">{{ 'fx.rich_html' | t }}</li>
+  <li data-t="t-var">{{ 'fx.greeting' | t: name: 'Ada' }}</li>
+  <li data-t="t-var-escaped">{{ 'fx.greeting' | t: name: '<b>Ada</b>' }}</li>
+  <li data-t="t-html-var">{% assign stamp = '2026-03-05T12:00:00Z' | time_tag: format: 'date' %}{{ 'fx.placed_html' | t: date: stamp }}</li>
+  <li data-t="t-one">{{ 'fx.items' | t: count: 1 }}</li>
+  <li data-t="t-other">{{ 'fx.items' | t: count: 3 }}</li>
+  <li data-t="t-missing">{{ 'fx.nope' | t }}</li>
+  <li data-t="image-url">{{ product.featured_image | image_url: width: 300 }}</li>
+  <li data-t="image-url-crop">{{ product | image_url: width: 200, height: 100, crop: 'center' }}</li>
+  <li data-t="image-tag">{{ product.featured_image | image_url: width: 300 | image_tag }}</li>
+  <li data-t="image-tag-attrs">{{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', class: 'fx-img', widths: '200, 400', sizes: '50vw', alt: 'Custom alt' }}</li>
+  <li data-t="int-div">{{ 10 | divided_by: 4 }}</li>
+  <li data-t="float-div">{{ 10 | divided_by: 4.0 }}</li>
+  <li data-t="float-times">{{ 7 | times: 1.0 }}</li>
+  <li data-t="round">{{ 4.6 | round }}|{{ 4.449 | round: 2 }}</li>
+  <li data-t="percent">{{ pct }}</li>
+  <li data-t="default">{{ nil | default: 'fallback' }}|{{ false | default: 'x', allow_false: true }}|{{ '' | default: 'empty' }}</li>
+  <li data-t="date">{{ '2026-03-05 14:30:00' | date: '%b %-d, %Y %H:%M' }}</li>
+  <li data-t="handle">{{ 'Hello, World & Co.' | handleize }}</li>
+  <li data-t="escape">{{ '<a href="x">Tom & Jerry</a>' | escape }}</li>
+  <li data-t="json">{{ 'a<b' | json }}|{{ product.options | json }}</li>
+  <li data-t="asset">{{ 'fixture.css' | asset_url }}</li>
+  <li data-t="color">{{ settings.fx_color | color_to_rgb }}|{{ settings.fx_color | color_modify: 'alpha', 0.5 }}|{{ settings.fx_color.red }}</li>
+  <li data-t="blank">{% assign nothing = nil %}{% if nothing == blank %}blank{% else %}not blank{% endif %}|{% if nothing > 1 %}gt{% else %}not gt{% endif %}</li>
+  <li data-t="size">{{ collections['fixture-tees'].products.size }}|{{ collections.size }}|{{ all_products['fixture-tee-1'].variants.size }}</li>
+  <li data-t="unknown-filter">{{ 'kept' | fx_unknown_filter: 1 }}</li>
+  <li data-t="unknown-tag">{% fx_unknown_tag 'x' %}after tag</li>
+  <li data-t="render">{% render 'fx-card', product: product, label: 'Card' %}</li>
+  <li data-t="render-for">{% render 'fx-card' for collections['fixture-pair'].products as product %}</li>
+  <li data-t="render-missing">{% render 'fx-missing-snippet' %}</li>
+  <li data-t="placeholder">{{ 'product-1' | placeholder_svg_tag: 'fx-placeholder' }}</li>
+</ul>
+{% style %}
+  .fx-filters { color: {{ settings.fx_color }}; }
+{% endstyle %}
+{% javascript %}
+  window.fxJavascript = '{{ not rendered }}';
+{% endjavascript %}
+{% stylesheet %}
+  .fx-stylesheet { color: blue; }
+{% endstylesheet %}
+{% schema %}
+{ "name": "Fixture filters", "settings": [] }
+{% endschema %}

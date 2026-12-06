@@ -1,0 +1,1 @@
+{ "sections": { "main": { "type": "fx-static", "settings": { "text": "Fixture 404" } } }, "order": ["main"] }

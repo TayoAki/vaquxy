@@ -162,7 +162,7 @@ async function parseBody(req) {
  * ---------------------------------------------------------------------------------------- */
 function createServer(opts) {
   const store = S.loadCatalogue({ refresh: opts.refresh, dir: opts.catalogueDir || null });
-  const app = new App({ themeRoot: opts.themeRoot, previewDir: __dirname, store });
+  const app = new App({ themeRoot: opts.themeRoot, previewDir: opts.previewDir || __dirname, store });
 
   function send(res, status, body, headers = {}) {
     const buf = Buffer.isBuffer(body) ? body : Buffer.from(String(body), 'utf8');

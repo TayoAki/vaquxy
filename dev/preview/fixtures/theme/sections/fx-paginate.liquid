@@ -1,0 +1,17 @@
+{%- paginate collection.products by section.settings.per_page -%}
+<div class="fx-paginate" data-pages="{{ paginate.pages }}" data-current="{{ paginate.current_page }}" data-items="{{ paginate.items }}" data-size="{{ paginate.page_size }}" data-offset="{{ paginate.current_offset }}">
+  <ul>{% for product in collection.products %}<li>{{ product.handle }}</li>{% endfor %}</ul>
+  <p class="prev">{{ paginate.previous.url }}</p>
+  <p class="next">{{ paginate.next.url }}</p>
+  <p class="parts">{% for part in paginate.parts %}[{{ part.title }}{% if part.is_link %}:{{ part.url }}{% endif %}]{% endfor %}</p>
+  <nav>{{ paginate | default_pagination }}</nav>
+</div>
+{%- endpaginate -%}
+<p class="fx-sort">{{ collection.sort_by }}|{{ collection.default_sort_by }}|{{ collection.products_count }}|{{ collection.all_products_count }}|{{ collection.products.size }}</p>
+<p class="fx-sort-options">{% for option in collection.sort_options %}{{ option.value }}{% unless forloop.last %},{% endunless %}{% endfor %}</p>
+{% schema %}
+{
+  "name": "Fixture paginate",
+  "settings": [{ "type": "range", "id": "per_page", "label": "Per page", "min": 1, "max": 50, "step": 1, "default": 8 }]
+}
+{% endschema %}

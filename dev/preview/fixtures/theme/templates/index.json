@@ -1,0 +1,32 @@
+{
+  "sections": {
+    "defaults": { "type": "fx-schema" },
+    "custom": {
+      "type": "fx-schema",
+      "settings": {
+        "heading": "Custom heading",
+        "count": 7,
+        "show": false,
+        "accent": "#336699",
+        "image": "shopify://shop_images/fixture.png",
+        "collection": "fixture-tees",
+        "product": "fixture-tee-3",
+        "link": "shopify://collections/fixture-tees",
+        "menu": "main-menu",
+        "body": "<p>Custom <a href=\"shopify://pages/contact\">body</a></p>"
+      },
+      "blocks": {
+        "b1": { "type": "item", "settings": { "label": "First" } },
+        "b2": { "type": "item", "disabled": true, "settings": { "label": "Hidden" } },
+        "b3": { "type": "item", "settings": { "label": "Third", "size": 9 } }
+      },
+      "block_order": ["b3", "b1", "b2"]
+    },
+    "filters": { "type": "fx-filters" },
+    "forms": { "type": "fx-forms" },
+    "errors": { "type": "fx-error" },
+    "gone": { "type": "fx-does-not-exist" },
+    "off": { "type": "fx-static", "disabled": true }
+  },
+  "order": ["defaults", "custom", "filters", "forms", "errors", "gone", "off"]
+}

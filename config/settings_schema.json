@@ -73,6 +73,13 @@
       },
       {
         "type": "color",
+        "id": "color_image_background",
+        "label": "Product image background",
+        "info": "Shown behind product photos on cards, the product gallery, quick shop and the cart. Match it to the background of your product photos.",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
         "id": "color_text",
         "label": "Text and dark sections",
         "default": "#0e0e0e"

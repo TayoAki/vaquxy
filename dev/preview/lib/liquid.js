@@ -539,8 +539,16 @@ function registerFilters(engine, app) {
       const url = str(input);
       if (!url) return '';
       const meta = rt.imageMeta.get(url);
-      const attrs = { src: url };
+      const has = (k) => Object.prototype.hasOwnProperty.call(named, k);
+      const given = (k) => {
+        const v = toValue(named[k]);
+        return v === null || v === undefined || v === false ? null : v instanceof LFloat ? v.n : v;
+      };
+      // Attribute order as Shopify prints it: src, alt, srcset, width, height, then the rest.
       let alt = '';
+      let width = null;
+      let height = null;
+      let srcset = null;
       if (meta) {
         const img = meta.image;
         alt = img.alt || '';
@@ -553,24 +561,41 @@ function registerFilters(engine, app) {
           w = img.width;
           h = img.height;
         }
-        if (w) attrs.width = w;
-        if (h) attrs.height = h;
-        if (w && named.widths === undefined && named.srcset === undefined) {
-          const widths = [352, 832, 1200, 1920].filter((x) => x < w);
-          widths.push(w);
-          attrs.srcset = widths.map((x) => `${buildImageUrl(img._i.src, { ...meta.params, width: x, height: undefined }, rt)} ${x}w`).join(', ');
+        const urlWidth = w;
+        // "If only one parameter is provided, then only that attribute is added."
+        if (has('width') || has('height')) {
+          width = has('width') ? given('width') : null;
+          height = has('height') ? given('height') : null;
+        } else {
+          width = w;
+          height = h;
         }
+        const srcFor = (x) => `${buildImageUrl(img._i.src, { ...meta.params, width: x, height: undefined }, rt)} ${x}w`;
+        if (has('widths') && given('widths') !== null) {
+          const list = str(given('widths')).split(',').map((x) => parseInt(x, 10)).filter((x) => x > 0);
+          if (list.length) srcset = list.map(srcFor).join(', ');
+        } else if (urlWidth) {
+          const set = new Set([352, 832, 1200, 1920].filter((x) => x < urlWidth));
+          const own = has('width') ? Number(given('width')) || null : has('height') ? null : urlWidth;
+          if (own) set.add(own);
+          if (set.size) srcset = Array.from(set).sort((a, b) => a - b).map(srcFor).join(', ');
+        }
+      } else {
+        if (has('width')) width = given('width');
+        if (has('height')) height = given('height');
       }
-      attrs.alt = alt;
-      for (const [k, v] of Object.entries(named)) {
-        if (k === 'preload' || k === 'widths') continue;
-        const val = toValue(v);
-        if (val === null || val === undefined || val === false) delete attrs[k];
-        else attrs[k] = str(val);
+      if (has('alt')) alt = given('alt') === null ? null : str(given('alt'));
+      if (has('srcset')) srcset = given('srcset') === null ? null : str(given('srcset'));
+      const attrs = [['src', url]];
+      if (alt !== null) attrs.push(['alt', alt]);
+      if (srcset) attrs.push(['srcset', srcset]);
+      if (width !== null && width !== '') attrs.push(['width', str(width)]);
+      if (height !== null && height !== '') attrs.push(['height', str(height)]);
+      for (const k of Object.keys(named)) {
+        if (['preload', 'widths', 'width', 'height', 'alt', 'srcset'].includes(k)) continue;
+        if (given(k) !== null) attrs.push([k, str(given(k))]);
       }
-      return `<img ${Object.entries(attrs)
-        .map(([k, v]) => `${k}="${escapeHtml(v)}"`)
-        .join(' ')}>`;
+      return `<img ${attrs.map(([k, v]) => `${k}="${escapeHtml(v)}"`).join(' ')}>`;
     },
     stylesheet_tag: (url, media) => `<link href="${escapeHtml(url)}" rel="stylesheet" type="text/css" media="${escapeHtml(media || 'all')}" />`,
     script_tag: (url) => `<script src="${escapeHtml(url)}" type="text/javascript"></script>`,

@@ -1,0 +1,1 @@
+<span class="fx-card" data-label="{{ label | default: 'none' }}" data-index="{{ forloop.index | default: 0 }}">{{ product.title }}:{{ product.price | money }}{% if product.compare_at_price > product.price %}:sale{% endif %}</span>

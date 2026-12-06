@@ -1,0 +1,3 @@
+{%- if predictive_search.performed -%}
+<ul class="fx-predictive" data-terms="{{ predictive_search.terms | escape }}">{% for product in predictive_search.resources.products %}<li>{{ product.title }}</li>{% endfor %}</ul>
+{%- endif -%}

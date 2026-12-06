@@ -1,0 +1,13 @@
+{%- assign current = product.selected_or_first_available_variant -%}
+<div class="fx-product" data-id="{{ product.id }}" data-price="{{ product.price | money }}" data-compare="{{ product.compare_at_price | money }}" data-available="{{ product.available }}" data-variant="{{ current.id }}" data-variant-title="{{ current.title }}" data-selected="{% if product.selected_variant %}{{ product.selected_variant.id }}{% else %}none{% endif %}">
+  <h1>{{ product.title }}</h1>
+  {% for option in product.options_with_values %}<p class="option" data-name="{{ option.name }}" data-selected="{{ option.selected_value }}">{{ option.values | join: '/' }}</p>{% endfor %}
+  <p class="media">{{ product.media.size }}|{{ product.featured_media.preview_image | image_url: width: 100 }}</p>
+  <p class="collections">{% for c in product.collections %}{{ c.handle }} {% endfor %}</p>
+  <script type="application/json" id="fx-product-json">{{ product | json }}</script>
+  <script type="application/json" id="fx-variants-json">{{ product.variants | json }}</script>
+</div>
+<div class="fx-recommendations" data-performed="{{ recommendations.performed? }}">{% for p in recommendations.products %}{{ p.handle }} {% endfor %}</div>
+{% schema %}
+{ "name": "Fixture product", "settings": [] }
+{% endschema %}

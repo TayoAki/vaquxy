@@ -100,7 +100,10 @@ async function main() {
     const problems = [];
     page.on('pageerror', (err) => problems.push(`page error: ${err.message}`));
     page.on('console', (msg) => {
-      if (msg.type() === 'error') problems.push(`console error: ${msg.text()}`);
+      if (msg.type() !== 'error') return;
+      // "Failed to load resource" is already reported, with its URL, by the response listener.
+      if (/^Failed to load resource/.test(msg.text())) return;
+      problems.push(`console error: ${msg.text()}`);
     });
     page.on('requestfailed', (req) => {
       const failure = req.failure();

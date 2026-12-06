@@ -6,6 +6,7 @@
     "wordmark": "VAQUXY",
     "color_background": "#ffffff",
     "color_background_alt": "#f7f7f7",
+    "color_image_background": "#ffffff",
     "color_text": "#0e0e0e",
     "color_text_body": "#444444",
     "color_text_muted": "#888888",

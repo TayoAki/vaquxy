@@ -1,0 +1,6 @@
+<p class="fx-error-before">before the error</p>
+{% assign boom = 5 | divided_by: 0 %}
+<p>never rendered</p>
+{% schema %}
+{ "name": "Fixture error", "settings": [] }
+{% endschema %}

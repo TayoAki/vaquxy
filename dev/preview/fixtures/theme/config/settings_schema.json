@@ -1,0 +1,11 @@
+[
+  { "name": "theme_info", "theme_name": "Preview fixture", "theme_version": "1.0.0", "theme_author": "dev/preview", "theme_documentation_url": "https://example.com", "theme_support_url": "https://example.com" },
+  {
+    "name": "Fixture",
+    "settings": [
+      { "type": "color", "id": "fx_color", "label": "Color", "default": "#ff0000" },
+      { "type": "text", "id": "fx_text", "label": "Text", "default": "schema default" },
+      { "type": "checkbox", "id": "fx_flag", "label": "Flag", "default": true }
+    ]
+  }
+]

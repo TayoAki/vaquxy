@@ -1,0 +1,9 @@
+{
+  "type": "header",
+  "name": "Fixture group",
+  "sections": {
+    "announce": { "type": "fx-static", "settings": { "text": "From the group" } },
+    "off": { "type": "fx-static", "disabled": true, "settings": { "text": "Disabled section" } }
+  },
+  "order": ["announce", "off"]
+}
